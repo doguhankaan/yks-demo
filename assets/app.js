@@ -546,6 +546,7 @@ function urunBagla(){
   });
 }
 function bagla(){
+  document.addEventListener('submit',function(e){if(!e.target.getAttribute('action'))e.preventDefault()});
   var b=$('.burger'), n=$('nav.main');
   if(b) b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);fitMenu()});
   $$('.chips button').forEach(function(c){c.addEventListener('click',function(){

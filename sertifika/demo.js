@@ -89,3 +89,5 @@ document.addEventListener('input',function(e){if(!e.target.matches||!e.target.ma
   if(innerWidth<900)g.closest('.kart').querySelector('.sonuc').scrollIntoView({block:'start'});
 })();
 })();
+
+document.addEventListener('submit',function(e){e.preventDefault()});
