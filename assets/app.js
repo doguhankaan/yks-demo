@@ -13,9 +13,9 @@ function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAl
 function finder(){
   var box=$('.finder'); if(!box)return;
   var D=window.YKS[lang], p=$('.p',box), r=$('.r',box), s=$('.s',box), m=$('.m',box), f=$('.f',box);
-  var MIN=0.1,MAX=65.9, cur={};
-  function toR(v){return Math.round(Math.log(v/MIN)/Math.log(MAX/MIN)*1000)}
-  function fromR(x){var v=MIN*Math.pow(MAX/MIN,x/1000);return v<10?Math.round(v*10)/10:Math.round(v)}
+  var MIN=0.1,MAX=65,UC=960, cur={}; // kaydiricinin son dilimi (UC-1000) hep MAX verir
+  function toR(v){return Math.round(Math.log(v/MIN)/Math.log(MAX/MIN)*UC)}
+  function fromR(x){if(x>=UC)return MAX; var v=MIN*Math.pow(MAX/MIN,x/UC);return v<10?Math.round(v*10)/10:Math.round(v)}
   function fmt(v){var t=String(v);return dot?t:t.replace('.',',')}
   var dot=lang==='en'||lang==='zh'||lang==='ar';
   function upd(){
@@ -41,7 +41,7 @@ function finder(){
     cur={t:'v',m:k,s:si,v:v}; a.hidden=pr!=null; var ad=$('.o-add',box); ad.hidden=pr==null; ad.disabled=out(cur); ad.classList.toggle('yokbtn',ad.disabled); ad.textContent=ad.disabled?D.c.nostock:(lang==='tr'?tcase(D.c.add):D.c.add);
     var other=f.selectedIndex===f.options.length-1; $('.owarn',box).hidden=!other; if(other)cur.o=1;
     $$('.o-more',box).forEach(function(x){x.hidden=x.getAttribute('data-k')!==k});
-    $('.needle',box).style.transform='rotate('+(-135+270*toR(v)/1000)+'deg)';
+    $('.needle',box).style.transform='rotate('+(-135+270*toR(v)/UC)+'deg)';
     $('.gv',box).textContent=fmt(v);
     adetCiz();
   }
@@ -62,8 +62,9 @@ function finder(){
   miktar.oninput=adetCiz;
   miktar.onchange=function(){miktar.value=qn(miktar.value);adetCiz()};
   add.onclick=function(){if(cur.t){cartAdd(cur,qn(miktar.value));miktar.value=1;adetCiz()}};
-  r.addEventListener('input',function(){p.value=fromR(+r.value);upd()});
-  p.addEventListener('input',function(){var v=parseFloat(p.value);if(v>=MIN&&v<=MAX)r.value=toR(v);upd()});
+  function kay(){p.value=fromR(+r.value); if(+p.value===MAX)r.value=1000; upd()}
+  r.addEventListener('input',kay); r.addEventListener('change',kay);
+  p.addEventListener('input',function(){var v=parseFloat(p.value);if(v>MAX)p.value=v=MAX;if(v>=MIN&&v<=MAX)r.value=v===MAX?1000:toR(v);upd()});
   [s,m,f].forEach(function(el){el.addEventListener('change',upd)});
   r.value=toR(8); upd();
 }
