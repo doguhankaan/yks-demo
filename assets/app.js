@@ -457,6 +457,13 @@ function menu(){
   var n=$('nav.main'); if(!n)return;
   var L={tr:['Ana Sayfa','Belgelerimiz'],en:['Home','Certificates'],de:['Startseite','Zertifikate'],ru:['Главная','Сертификаты'],es:['Inicio','Certificados'],zh:['首页','资质证书'],fr:['Accueil','Certificats'],ar:['الرئيسية','شهاداتنا']}[lang]||['Ana Sayfa','Belgelerimiz'];
   var dd=$$('.dd',n), urun=dd[0], tek=dd[1], hak=dd[2], satis=$(':scope>a[href="satis.html"]',n), bayi=$(':scope>a[href="bayiler.html"]',n);
+  if(!tek){ if(urun&&!$('header.top .katb')){
+  function link(h,t){var a=mk('a','',t);a.href=h;return a}
+  var L=0;
+  var kat=link('kataloglar.html',{tr:'E-Katalog',en:'Catalogues',de:'Kataloge',ru:'Каталоги',es:'Catálogos',fr:'Catalogues',zh:'产品目录',ar:'الكتالوجات'}[lang]||'E-Katalog');
+  var dil=$('header.top details.lang');
+  if(dil){var ad=kat.textContent; kat.className='katb'; kat.setAttribute('aria-label',ad); kat.title=ad; kat.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7"/></svg><span></span>'; kat.lastChild.textContent=ad; dil.parentNode.insertBefore(kat,dil)}
+  } return }
   if(!urun||!tek||!hak||!satis||!bayi)return;
   function link(h,t){var a=mk('a','',t);a.href=h;var su=window.YKSIMG?cur:(/\/sertifika\//.test(location.pathname)?'sertifika':location.pathname.replace(/^.*\//,'').replace(/\.html$/,'')||'index'); if(h===su+'.html')a.setAttribute('aria-current','page');return a}
   var sub=hak.lastElementChild;
@@ -475,7 +482,7 @@ function phones(){
   var P='M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2';
   function glob(){var a=mk('a','gl');a.href='tel:+905324838117';var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','ic');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',P);s.appendChild(p);a.appendChild(s);a.appendChild(document.createTextNode('+90 532 483 81 17 (Global)'));return a}
   $$('.cl a[href="tel:+905324838117"]').forEach(function(a){var p=$('path',a.parentNode);if(p)p.setAttribute('d',P)});
-  $$('.tbar .tp, footer .fg a[href="tel:+902124384856"]').forEach(function(a){a.parentNode.insertBefore(glob(),a.nextSibling)});
+  $$('.tbar .tp, footer .fg a[href="tel:+902124384856"]').forEach(function(a){if(a.nextElementSibling&&a.nextElementSibling.matches('.gl'))return;a.parentNode.insertBefore(glob(),a.nextSibling)});
 }
 function harita(){
   $$('address a[href^="https://www.google.com/maps/"]').forEach(function(a){
@@ -531,7 +538,7 @@ function sertifikaAdi(){return {tr:'Sertifikalarımız',en:'Our Certificates',de
 // sertifikalar Hakkimizda sayfasinda (hakkimizda icinde eklenir); Kalite sayfasinda tekrar edilmez
 function sertifika(){
   $$('a.btn[href="sertifika.html"],a.btn[href^="../sertifika/"]').forEach(function(a){a.remove()});
-  $$('a.btn[href="kalite.html"]').forEach(function(a){a.setAttribute('href','kurumsal.html#belgeler')});
+  $$('a.btn[href="kurumsal.html#belgeler"]').forEach(function(a){a.setAttribute('href','kurumsal.html#belgeler')});
   var eski=$('main .belge'); if(eski&&!$('.hero')){eski.closest('section').remove();var u=$('.phead+.sec.tint');if(u)u.classList.remove('tint')}
 }
 // belgeler ana sayfada: Kalite sayfasindaki belgelerin ayni kopyasi (tum dillerde)
@@ -715,7 +722,7 @@ function yerTasi(){
  }
  function rehberTasi(){
   var t=document.getElementById('t-'+lang+'-teknik'), g=t&&$('.guide',t.content); if(!g||!urunSayfa())return;
-  var s=mk('section','sec'), w=document.importNode(g.closest('.wrap'),true), b=$('a.btn[href="kalite.html"]',t.content); s.id='rehber';
+  var s=mk('section','sec'), w=document.importNode(g.closest('.wrap'),true), b=$('a.btn[href="kurumsal.html#belgeler"]',t.content); s.id='rehber';
   if(b){var d=mk('div','acts'), a=document.importNode(b,true); a.setAttribute('href','kurumsal.html#belgeler'); d.appendChild(a); w.appendChild(d)}
   s.appendChild(w); $('main').appendChild(s);
 }
