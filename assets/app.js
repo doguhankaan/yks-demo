@@ -1028,6 +1028,7 @@ else stokOku('../urun-listesi.xlsx').then(function(){
   if(oz){var t=document.getElementById('t-'+lang+'-ozel-urunler'), m=$('main'); if(t&&m)m.replaceWith(document.importNode($('main',t.content),true))}
   if(oz||cur==='ozel-urunler')ozelSayfa(oz);
   init();
+  requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove('hazirlaniyor')})});
   if(oz)$$('.cat .ctabs button').forEach(function(b){b.onclick=function(){location.href='ozel-'+b.getAttribute('data-m')+'.html'}});
   var hh=location.hash&&document.getElementById(location.hash.slice(1)); if(hh) basaAl(hh); });
 })();
