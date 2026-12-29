@@ -1799,7 +1799,7 @@ html[dir=rtl] #app#app#app .hfoto .hslides::after{background:linear-gradient(270
 @media(min-width:900px){#app .phead.il-afis .bayi-afis{object-position:100% 50%}}
 /* sss afisi */
 #app .phead.ss-afis+.ss-bas{display:none}
-#app .phead.ss-afis+.ss-bas+.ss-grup{padding-top:36px}
+#app .phead.ss-afis+.ss-grup,#app .phead.ss-afis+.ss-bas+.ss-grup{padding-top:36px}
 #app .phead.ss-afis .bayi-afis{object-position:72% 50%}
 @media(min-width:900px){#app .phead.ss-afis .bayi-afis{object-position:100% 50%}}
 /* afisler: telefon ve tablet */
@@ -1922,3 +1922,5 @@ html:not([lang=tr]):not([dir=rtl]) #app#app#app#app#app main:has(.blist) .phead.
 /* acilir menu baslik cubugunun altindan baslar, ustteki simgeleri kesmez */
 @media(min-width:1000px){#app#app#app nav.main .dd>div{top:calc(100% + 20px)!important}#app#app#app nav.main .dd>div::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:24px}}
 @media(min-width:1000px){html[dir=rtl] #app#app#app nav.main .dd>div{left:auto!important;right:0!important}}
+
+#app .phead.ss-afis+.ss-grup .wrap{border-top:0}
