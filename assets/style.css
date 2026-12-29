@@ -307,7 +307,7 @@ body footer .legal{justify-content:center}body footer .cp{text-align:center}
 #app#app#app footer .fg>div:has(>a[href^="tel:"]){flex-direction:row;flex-wrap:wrap;column-gap:10px;align-content:start}
 #app#app#app footer .fg>div:has(>a[href^="tel:"])>*{flex:0 0 100%}
 #app#app#app footer .fg>div:has(>a[href^="tel:"])>a{padding:5px 0;gap:12px}
-#app#app#app footer .fg>div:has(>a[href^="tel:"])>a .ic{flex:none;box-sizing:border-box;width:34px;height:34px;padding:8px;margin:0;border-radius:10px;background:#ffffff12;color:var(--brass)}
+#app#app#app footer .fg>div:has(>a[href^="tel:"])>a .ic{flex:none;box-sizing:border-box;width:34px;height:34px;padding:8px;margin:0;border-radius:10px;background:#ffffff12;color:#fff}
 #app#app#app footer .fg>div:has(>a[href^="tel:"])>a:nth-of-type(n+4){flex:0 0 42px;width:42px;height:42px;margin-top:12px;padding:0;justify-content:center;gap:0;font-size:0;border:1px solid #ffffff30;border-radius:50%}
 #app#app#app footer .fg>div:has(>a[href^="tel:"])>a:nth-of-type(n+4) .ic{width:20px;height:20px;padding:0;background:none;color:#fff}
 #app#app#app footer .fg>div:has(>a[href^="tel:"])>a:nth-of-type(n+4):hover{background:var(--brass);border-color:var(--brass)}#app#app#app footer .fg>div:has(>a[href^="tel:"])>a:nth-of-type(n+4):hover .ic{color:var(--ink)}
@@ -338,7 +338,7 @@ body footer .legal{justify-content:center}body footer .cp{text-align:center}
 @media(min-width:361px) and (max-width:760px){#app#app#app#app footer .fg>div:first-child{align-items:center;text-align:center}#app#app#app#app footer .fg>div:first-child>*{align-self:center}}
 /* alt kisim: e-posta, Global numara eklenince sosyal simge sanilmasin */
 #app#app#app#app footer .fg>div:has(>a[href^="tel:"])>a[href^="mailto:"]{flex:0 0 100%;width:auto;height:auto;margin:0;padding:5px 0;justify-content:flex-start;gap:8px;font-size:.92rem;border:0;border-radius:0;background:none}
-#app#app#app#app footer .fg>div:has(>a[href^="tel:"])>a[href^="mailto:"] .ic{box-sizing:border-box;width:28px;height:28px;padding:6px;border-radius:8px;background:#ffffff12;color:var(--brass)}
+#app#app#app#app footer .fg>div:has(>a[href^="tel:"])>a[href^="mailto:"] .ic{box-sizing:border-box;width:28px;height:28px;padding:6px;border-radius:8px;background:#ffffff12;color:#fff}
 @media(max-width:760px){#app#app#app#app footer .fg>div:has(>a[href^="tel:"])>a[href^="mailto:"]{font-size:.8rem}#app#app#app#app footer .fg>div:has(>a[href^="tel:"])>a[href^="mailto:"] .ic{width:18px;height:18px;padding:0;background:none}}
 /* urun sekmeleri: daha buyuk */
 #app#app#app main .ctabs.ctabs:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:none;margin:0 0 24px;padding:0;background:none;border-radius:0}
@@ -1111,7 +1111,7 @@ footer .fcon{display:flex;flex-wrap:wrap;align-items:center;gap:12px 40px;paddin
 footer .fcon h3{margin:0;margin-inline-end:auto;font-size:1.4rem;color:#fff}
 footer .fcon a{display:flex;align-items:center;gap:10px;margin:0;padding:8px 0;min-height:40px;color:#fff;font-size:1.05rem;font-weight:600;text-decoration:none;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 footer .fcon a:hover{color:var(--brass)}
-footer .fcon .ic{flex:none;width:22px;height:22px;margin:0;color:var(--brass)}
+footer .fcon .ic{flex:none;width:22px;height:22px;margin:0;color:#fff}
 footer .fg h3,footer b.fl{padding-bottom:0;margin-bottom:14px}
 footer .fg h3{font-size:1.02rem}footer b.fl{font-size:1.5rem}
 footer .fg h3::after,footer b.fl::after{display:none}
@@ -1136,7 +1136,7 @@ body footer .fg>div.fcon:last-child{display:flex;flex-direction:column;flex-wrap
 body footer .fg>div.fcon:last-child>*{flex:none;max-width:100%}
 body footer .fg>div.fcon:last-child>h3{margin:0 0 10px;font-size:1.02rem}
 body footer .fg>div.fcon:last-child>a:nth-of-type(n){display:flex;justify-content:flex-start;gap:10px;width:auto;height:auto;min-height:40px;margin:0;padding:4px 0;border:0;border-radius:0;font-size:.9rem;font-weight:600}
-body footer .fg>div.fcon:last-child>a:nth-of-type(n) .ic{box-sizing:border-box;width:30px;height:30px;padding:6px;border-radius:8px;background:#ffffff12;color:var(--brass)}
+body footer .fg>div.fcon:last-child>a:nth-of-type(n) .ic{box-sizing:border-box;width:30px;height:30px;padding:6px;border-radius:8px;background:#ffffff12;color:#fff}
 @media(min-width:1001px){body footer .fg{grid-template-columns:minmax(0,1.35fr) minmax(0,1.25fr) minmax(0,.85fr) minmax(0,.95fr) minmax(0,1.2fr);gap:28px}}
 @media(min-width:521px) and (max-width:1000px){body footer .fg{grid-template-columns:repeat(2,minmax(0,1fr))}body footer .fg>div:first-child{grid-column:1/-1}body footer .fg>div:nth-child(2){grid-column:auto}}
 @media(max-width:520px){body footer .fg>div.fcon:last-child{grid-column:1/-1}}
@@ -1292,7 +1292,7 @@ nav.main a.ozalt{display:none!important}
 #app footer .fcon h3{position:relative;width:auto;height:auto;overflow:visible;clip-path:none;margin:0 0 10px;padding:0 0 10px}
 #app footer .fg .fcon>a{flex:none;min-height:46px;gap:12px;padding:5px 0;border:0;border-radius:0;background:none;font-size:.95rem;color:#fff}
 #app footer .fg .fcon>a:hover{background:none;color:var(--brass);transform:none}
-#app footer .fg .fcon>a .ic{width:34px;height:34px;padding:8px;border-radius:10px;background:#eeae1f1f;color:var(--brass)}
+#app footer .fg .fcon>a .ic{width:34px;height:34px;padding:8px;border-radius:10px;background:#eeae1f1f;color:#fff}
 #app footer .fg .fcon>a:hover .ic{background:var(--brass);color:var(--ink)}
 #app footer .legal{justify-content:flex-start;margin-top:44px}
 #app footer .cp{margin-top:16px}
@@ -1512,8 +1512,8 @@ html body footer .fbot .fsag .fdev{margin:0;text-align:end}
 .ss-bas+.ss-grup{padding-top:36px}
 /* alt bilgi: adres satiri */
 #app#app#app#app footer .fg>div:has(>a[href^="tel:"])>a.fadres{flex:0 0 100%;display:flex;align-items:flex-start;justify-content:flex-start;gap:8px;width:auto;height:auto;margin:0;padding:6px 0;border:0;border-radius:0;background:none;font-size:.9rem;font-weight:500;line-height:1.5;text-align:start}
-#app#app#app#app footer .fg>div:has(>a[href^="tel:"])>a.fadres:hover{background:none;color:var(--brass)}
-#app#app#app#app footer .fg>div:has(>a[href^="tel:"])>a.fadres .ic{flex:none;box-sizing:border-box;width:34px;height:34px;padding:8px;border-radius:10px;background:#ffffff12;color:var(--brass)}
+#app#app#app#app footer .fg>div:has(>a[href^="tel:"])>a.fadres:hover{background:none;color:#fff}
+#app#app#app#app footer .fg>div:has(>a[href^="tel:"])>a.fadres .ic{flex:none;box-sizing:border-box;width:34px;height:34px;padding:8px;border-radius:10px;background:#ffffff12;color:#fff}
 @media(max-width:760px){#app#app#app#app footer .fg>div:has(>a[href^="tel:"])>a.fadres{font-size:.8rem}#app#app#app#app footer .fg>div:has(>a[href^="tel:"])>a.fadres .ic{width:18px;height:18px;padding:0;background:none;margin-top:2px}}
 @media(max-width:360px){#app #lojistik .lj-s b,#app .lj-s b{white-space:normal;font-size:1.8rem}}/*lj-fix*/
 /* global lojistik: acik zemin, ustteki beyaz bolumden yumusak gecis */
