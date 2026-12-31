@@ -397,23 +397,29 @@ function basaAl(el){
   function git(){if(el&&el.isConnected)el.scrollIntoView(); else{window.scrollTo(0,0); h.scrollTop=0; document.body.scrollTop=0}}
   git(); requestAnimationFrame(git); setTimeout(function(){git(); h.style.scrollBehavior=''},120);
 }
-var BAYI={tr:['Bayi Girişi','Bayi paneli hazırlanıyor. Bayi hesabı için bize ulaşın.','E-posta','Kapat','Merhaba, bayi hesabı açtırmak istiyorum.'],
-  en:['Dealer Login','The dealer panel is being prepared. Contact us for a dealer account.','Email','Close','Hello, I would like a dealer account.'],
-  de:['Händler-Login','Das Händlerportal wird vorbereitet. Kontaktieren Sie uns für ein Händlerkonto.','E-Mail','Schließen','Hallo, ich möchte ein Händlerkonto.'],
-  ru:['Вход для дилеров','Дилерский кабинет готовится. Свяжитесь с нами, чтобы получить учётную запись.','Эл. почта','Закрыть','Здравствуйте, мне нужна учётная запись дилера.'],
-  es:['Acceso distribuidores','El panel de distribuidores está en preparación. Contáctenos para obtener una cuenta.','Correo','Cerrar','Hola, quisiera una cuenta de distribuidor.'],
-  fr:['Espace revendeur','L’espace revendeur est en préparation. Contactez-nous pour obtenir un compte.','E-mail','Fermer','Bonjour, je souhaite un compte revendeur.'],
-  ar:['دخول الوكلاء','لوحة الوكلاء قيد الإعداد. تواصلوا معنا للحصول على حساب وكيل.','البريد الإلكتروني','إغلاق','مرحباً، أود الحصول على حساب وكيل.'],
-  zh:['经销商登录','经销商后台正在准备中。如需经销商账户，请联系我们。','电子邮件','关闭','您好，我想申请经销商账户。']};
+var BAYI={tr:['Bayi Girişi','Bayi paneli','Ürününüzü seçin, teklifinizi dakikalar içinde alın, siparişinizi buradan takip edin.','Giriş yapın','Bayi kodu','Şifre','Giriş yap','Bayi hesabınız yoksa bizi arayın:','Bayi girişi henüz açılmadı. Bayi hesabı için bizi arayın.','Kapat'],
+  en:['Dealer Login','Dealer panel','Choose your products, get your quote in minutes and track your order here.','Sign in','Dealer code','Password','Sign in','No dealer account? Call us:','Dealer login is not open yet. Call us for a dealer account.','Close'],
+  de:['Händler-Login','Händlerportal','Produkte wählen, Angebot in wenigen Minuten erhalten und Bestellung hier verfolgen.','Anmelden','Händlercode','Passwort','Anmelden','Noch kein Händlerkonto? Rufen Sie uns an:','Der Händler-Login ist noch nicht freigeschaltet. Rufen Sie uns für ein Händlerkonto an.','Schließen'],
+  ru:['Вход для дилеров','Кабинет дилера','Выбирайте продукцию, получайте предложение за несколько минут и следите за заказом.','Вход','Код дилера','Пароль','Войти','Нет учётной записи? Позвоните нам:','Вход для дилеров ещё не открыт. Позвоните нам, чтобы получить учётную запись.','Закрыть'],
+  es:['Acceso distribuidores','Panel de distribuidores','Elija sus productos, obtenga su oferta en minutos y siga aquí su pedido.','Iniciar sesión','Código de distribuidor','Contraseña','Entrar','¿Sin cuenta? Llámenos:','El acceso aún no está abierto. Llámenos para obtener una cuenta.','Cerrar'],
+  fr:['Espace revendeur','Espace revendeur','Choisissez vos produits, recevez votre offre en quelques minutes et suivez votre commande.','Connexion','Code revendeur','Mot de passe','Se connecter','Pas de compte ? Appelez-nous :','La connexion n’est pas encore ouverte. Appelez-nous pour obtenir un compte.','Fermer'],
+  ar:['دخول الوكلاء','لوحة الوكلاء','اختر منتجاتك واحصل على عرض السعر خلال دقائق وتابع طلبك من هنا.','تسجيل الدخول','رمز الوكيل','كلمة المرور','دخول','ليس لديكم حساب؟ اتصلوا بنا:','دخول الوكلاء لم يُفتح بعد. اتصلوا بنا للحصول على حساب.','إغلاق'],
+  zh:['经销商登录','经销商后台','选择产品，几分钟内获得报价，并在此跟踪订单。','登录','经销商代码','密码','登录','还没有经销商账户？请致电：','经销商登录尚未开放。请致电申请账户。','关闭']};
 function bayiOpen(){
-  var T=BAYI[lang]||BAYI.en, d=mk('dialog','bayi-d'), k=mk('button','bayi-d-x','✕'), box=mk('div');
-  k.setAttribute('aria-label',T[3]); k.onclick=function(){d.close()};
-  var w=mk('a','btn brass','WhatsApp'); w.href=wa(T[4]); w.target='_blank'; w.rel='noopener';
-  var m=mk('a','btn',T[2]); m.href='mailto:info@yksvalf.com?subject='+encodeURIComponent(T[0]);
-  box.appendChild(w); box.appendChild(m);
-  d.appendChild(k); d.appendChild(mk('h2','',T[0])); d.appendChild(mk('p','',T[1])); d.appendChild(box);
+  var T=BAYI[lang]||BAYI.en, d=mk('dialog','bayi-d'), k=mk('button','bayi-d-x','✕');
+  k.setAttribute('aria-label',T[9]); k.onclick=function(){d.close()};
+  var sol=mk('section','bayi-d-sol'), logo=mk('img'); logo.src=$('.top .logo img').src; logo.alt='YKS';
+  sol.appendChild(logo); sol.appendChild(mk('h2','',T[1])); sol.appendChild(mk('p','',T[2])); sol.appendChild(mk('p','','CE 2354 · TÜV Austria · ISO 9001:2015'));
+  var f=mk('form'); f.appendChild(mk('h3','',T[3]));
+  [['kod','text',T[4],'username'],['sifre','password',T[5],'current-password']].forEach(function(a){
+    var l=mk('label','',a[2]), i=mk('input'); i.name=a[0]; i.type=a[1]; i.autocomplete=a[3]; i.required=true; l.appendChild(i); f.appendChild(l)});
+  var g=mk('button','btn brass',T[6]); g.type='submit'; f.appendChild(g);
+  var u=mk('p','bayi-d-uyari',T[8]); u.setAttribute('role','alert'); u.hidden=true; f.appendChild(u);
+  var alt=mk('p','',T[7]+' '), tel=mk('a','','+90 212 438 48 56'); tel.href='tel:+902124384856'; tel.dir='ltr'; alt.appendChild(tel); f.appendChild(alt);
+  // Sunucu kurulana kadar hiçbir bilgi gönderilmez ve saklanmaz
+  f.addEventListener('submit',function(e){e.preventDefault(); f.elements.sifre.value=''; u.hidden=false});
+  d.appendChild(k); d.appendChild(sol); d.appendChild(f);
   d.addEventListener('close',function(){d.remove()});
-  d.addEventListener('click',function(e){if(e.target===d)d.close()});
   document.body.appendChild(d); d.showModal();
 }
 document.addEventListener('click',function(ev){
