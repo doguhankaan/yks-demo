@@ -412,7 +412,7 @@ function bayiOpen(){
   var taban=$('.top .logo img').src;
   var sol=mk('section','bayi-d-sol'), foto=mk('img');
   foto.src=bayiFoto(taban); foto.alt=''; sol.appendChild(foto);
-  var f=mk('form'), logo=mk('img'); logo.src=taban; logo.alt='YKS'; f.appendChild(logo); f.appendChild(mk('h2','',T[0])); f.appendChild(mk('p','bayi-d-alt',T[7]));
+  var f=mk('form'), logo=mk('img'); logo.src=taban; logo.alt='YKS'; f.appendChild(logo); f.appendChild(mk('h2','',T[7]));
   [['kod','text',T[1],'username'],['sifre','password',T[2],'current-password']].forEach(function(a){
     var l=mk('label','',a[2]), i=mk('input'); i.name=a[0]; i.type=a[1]; i.autocomplete=a[3]; i.required=true; l.appendChild(i); f.appendChild(l)});
   var g=mk('button','btn brass',T[3]); g.type='submit'; f.appendChild(g);
