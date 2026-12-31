@@ -397,9 +397,29 @@ function basaAl(el){
   function git(){if(el&&el.isConnected)el.scrollIntoView(); else{window.scrollTo(0,0); h.scrollTop=0; document.body.scrollTop=0}}
   git(); requestAnimationFrame(git); setTimeout(function(){git(); h.style.scrollBehavior=''},120);
 }
+var BAYI={tr:['Bayi Girişi','Bayi paneli hazırlanıyor. Bayi hesabı için bize ulaşın.','E-posta','Kapat','Merhaba, bayi hesabı açtırmak istiyorum.'],
+  en:['Dealer Login','The dealer panel is being prepared. Contact us for a dealer account.','Email','Close','Hello, I would like a dealer account.'],
+  de:['Händler-Login','Das Händlerportal wird vorbereitet. Kontaktieren Sie uns für ein Händlerkonto.','E-Mail','Schließen','Hallo, ich möchte ein Händlerkonto.'],
+  ru:['Вход для дилеров','Дилерский кабинет готовится. Свяжитесь с нами, чтобы получить учётную запись.','Эл. почта','Закрыть','Здравствуйте, мне нужна учётная запись дилера.'],
+  es:['Acceso distribuidores','El panel de distribuidores está en preparación. Contáctenos para obtener una cuenta.','Correo','Cerrar','Hola, quisiera una cuenta de distribuidor.'],
+  fr:['Espace revendeur','L’espace revendeur est en préparation. Contactez-nous pour obtenir un compte.','E-mail','Fermer','Bonjour, je souhaite un compte revendeur.'],
+  ar:['دخول الوكلاء','لوحة الوكلاء قيد الإعداد. تواصلوا معنا للحصول على حساب وكيل.','البريد الإلكتروني','إغلاق','مرحباً، أود الحصول على حساب وكيل.'],
+  zh:['经销商登录','经销商后台正在准备中。如需经销商账户，请联系我们。','电子邮件','关闭','您好，我想申请经销商账户。']};
+function bayiOpen(){
+  var T=BAYI[lang]||BAYI.en, d=mk('dialog','bayi-d'), k=mk('button','bayi-d-x','✕'), box=mk('div');
+  k.setAttribute('aria-label',T[3]); k.onclick=function(){d.close()};
+  var w=mk('a','btn brass','WhatsApp'); w.href=wa(T[4]); w.target='_blank'; w.rel='noopener';
+  var m=mk('a','btn',T[2]); m.href='mailto:info@yksvalf.com?subject='+encodeURIComponent(T[0]);
+  box.appendChild(w); box.appendChild(m);
+  d.appendChild(k); d.appendChild(mk('h2','',T[0])); d.appendChild(mk('p','',T[1])); d.appendChild(box);
+  d.addEventListener('close',function(){d.remove()});
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  document.body.appendChild(d); d.showModal();
+}
 document.addEventListener('click',function(ev){
   var z=ev.target.closest&&ev.target.closest('.zoom');
   if(z){var d=document.createElement('dialog');d.className='lb';var x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','close');var im=document.createElement('img');im.src=z.querySelector('img').src;im.alt=z.querySelector('img').alt;d.appendChild(im);d.appendChild(x);d.tabIndex=-1;document.body.appendChild(d);d.addEventListener('close',function(){d.remove()});d.addEventListener('click',function(e){if(e.target!==im)d.close()});d.showModal();d.focus();d.scrollTop=0;return}
+  if(ev.target.closest&&ev.target.closest('[data-bayi]')){bayiOpen();return}
   if(ev.target.closest&&ev.target.closest('[data-cart]')){cartOpen();return}
   var gk=ev.target.closest&&ev.target.closest('.gk-tabs button');
   if(gk){$$('.gk-tabs button').forEach(function(t,j){var bu=t===gk;t.setAttribute('aria-selected',bu?'true':'false');var p=document.getElementById('gk-p'+j);if(p)p.hidden=!bu});return}

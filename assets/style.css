@@ -1922,3 +1922,16 @@ html:not([lang=tr]):not([dir=rtl]) #app#app#app#app#app main:has(.blist) .phead.
 
 
 #app .phead.ss-afis+.ss-grup .wrap{border-top:0}
+.top .sep{flex:none;width:1px;height:24px;background:var(--line)}
+.top .bayib{flex:none;display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);cursor:pointer}
+.top .bayib:hover{border-color:var(--navy)}
+.bayi-d{margin:auto;width:min(360px,calc(100% - 32px));padding:24px;border:0;border-radius:16px;color:var(--ink);box-shadow:0 24px 60px #1c1e3f40}
+.bayi-d::backdrop{background:#1c1e3f80}
+.bayi-d-x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;color:var(--muted);font-size:1rem;cursor:pointer}
+[dir=rtl] .bayi-d-x{right:auto;left:8px}
+.bayi-d h2{margin:0 0 8px;padding-inline-end:28px;font-size:1.3rem;color:var(--navy)}
+.bayi-d h2::after{content:none}
+.bayi-d p{color:var(--muted);margin:0 0 18px}
+.bayi-d div{display:grid;gap:10px}
+.bayi-d .btn{justify-content:center;text-align:center}
+.bayi-d .btn:not(.brass){border-color:var(--line);color:var(--navy)}
