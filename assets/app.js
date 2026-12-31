@@ -68,76 +68,6 @@ function finder(){
   [s,m,f].forEach(function(el){el.addEventListener('change',upd)});
   r.value=toR(8); upd();
 }
-function catalogue(kok){
-  var box=kok||$('.cat'); if(!box)return;
-  var D=window.YKS[lang], C=D.c, vp=$('.vp:not(.ckp)',box), m=box.getAttribute('data-m'), open=null;
-  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
-  function close(){vp.hidden=true;if(open)open.setAttribute('aria-expanded','false');open=null}
-  function show(btn){
-    if(open)open.setAttribute('aria-expanded','false'); open=btn; btn.setAttribute('aria-expanded','true');
-    var ri=+btn.getAttribute('data-r'), si=+btn.getAttribute('data-s'), card=btn.closest('.rc');
-    vp.textContent=''; vp.className='vp r'+ri; vp.hidden=false;
-    var title=D.mat[m][1]+' · G '+D.sizes[si]+'″ '+C.conn+' · '+D.ser[ri];
-    var head=el('div','vh'); head.appendChild(el('h3','',title));
-    var x=el('button','vx','✕'); x.type='button'; x.setAttribute('aria-label','close'); x.onclick=function(){var o=open;close();if(o)o.focus()}; head.appendChild(x);
-    vp.appendChild(head);
-    var grid=el('div','vg'), bar=el('div','vo'); bar.setAttribute('aria-live','polite'); vp.appendChild(bar);
-    function idle(){bar.textContent=''; bar.className='vo bos'; var b=el('button','btn brass',C.add); b.type='button'; b.disabled=true; var p=el('p','vs',C.choose), ac=el('div','acts'); ac.appendChild(b); bar.appendChild(p); bar.appendChild(ac); caps(bar)}
-    idle();
-    function choose(v){
-      var pr=price(m,si,ri,v); bar.textContent=''; bar.className='vo';
-      var lab=el('p','vs',D.mat[m][1]+' · G '+D.sizes[si]+'″ · '+num(v)+' '+D.bar), q=el('div','vq'), inp=el('input'), tot=el('b','vt'); inp.type='number'; inp.min=1; inp.value=1; inp.inputMode='numeric';
-      var st=el('div','st'), mn=el('button','','−'), pl=el('button','','+'); mn.type=pl.type='button'; mn.setAttribute('aria-label',C.qty+' −1'); pl.setAttribute('aria-label',C.qty+' +1');
-      st.appendChild(mn); st.appendChild(inp); st.appendChild(pl); q.appendChild(el('span','',C.qty)); q.appendChild(st); inp.setAttribute('aria-label',C.qty);
-      mn.onclick=function(){inp.value=qn(qn(inp.value)-1);up()}; pl.onclick=function(){inp.value=qn(qn(inp.value)+1);up()};
-      var a=el('button','btn brass',C.add); a.type='button';
-      function up(){var k=qn(inp.value); tot.textContent=C.total+': '+money(pr*k)+' '+D.vat}
-      inp.oninput=up; up();
-      a.onclick=function(){cartAdd({t:'v',m:m,s:si,v:v},qn(inp.value))}; if(out({t:'v',m:m,s:si,v:v})){a.disabled=mn.disabled=pl.disabled=inp.disabled=true;a.className='btn yokbtn';a.textContent=C.nostock}
-      var row=el('div','vr'); row.appendChild(q); row.appendChild(tot);
-      var acts=el('div','acts'); acts.appendChild(a);
-      lab.appendChild(el('b','vu',money(pr))); bar.appendChild(lab); bar.appendChild(row); bar.appendChild(acts); caps(bar);
-    }
-    var sel=null, ara=box.hasAttribute('data-ara');
-    if(ara){
-      var chips=el('div','whole');
-      vp.appendChild(el('p','vh2',C.whole1)); vp.appendChild(chips); vp.appendChild(grid);
-      var fill=function(n,btn){
-        $$('button',chips).forEach(function(y){y.setAttribute('aria-pressed',y===btn?'true':'false')});
-        grid.textContent=''; idle();
-        for(var d=1;d<10;d++){(function(v){
-          var pr=price(m,si,ri,v); if(pr==null)return;
-          var b=el('button','vb'); b.type='button'; b.setAttribute('aria-pressed','false');
-          b.appendChild(el('span','',num(v)+' '+D.bar)); b.appendChild(el('b','',money(pr))); if(out({t:'v',m:m,s:si,v:v})){b.className='vb yok';b.appendChild(el('em','',C.nostock))}
-          b.onclick=function(){$$('.vb',grid).forEach(function(y){y.setAttribute('aria-pressed',y===b?'true':'false')});choose(v)};
-          grid.appendChild(b);
-        })((n*10+d)/10)}
-      };
-      for(var w0=ri===1?2:20;w0<=(ri===1?19:65);w0++){(function(n){var c=el('button','',String(n));c.type='button';c.onclick=function(){fill(n,c)};chips.appendChild(c)})(w0)}
-      fill(ri===1?2:20,chips.firstChild);
-      if(matchMedia('(max-width:860px)').matches) card.after(vp); else $('.rcs',box).after(vp);
-      caps(vp); vp.scrollIntoView({block:'nearest'}); return;
-    }
-    var lo=ri===0?1:(ri===1?2:21), hi=ri===0?19:(ri===1?20:65);
-    for(var n=lo;n<=hi;n++){(function(v){
-      var pr=price(m,si,ri,v), b=el('button','vb'); b.type='button'; b.setAttribute('aria-pressed','false');
-      b.appendChild(el('span','',num(v)+' '+D.bar)); b.appendChild(el('b','',pr==null?C.ask:money(pr))); if(out({t:'v',m:m,s:si,v:v})){b.className='vb yok';b.appendChild(el('em','',C.nostock))}
-      b.onclick=function(){$$('.vb',grid).forEach(function(y){y.setAttribute('aria-pressed',y===b?'true':'false')});if(sel)sel.value='';choose(v)};
-      grid.appendChild(b);
-    })(ri===0?n/10:n)}
-    vp.appendChild(grid);
-    if(matchMedia('(max-width:860px)').matches) card.after(vp); else $('.rcs',box).after(vp);
-    caps(vp); vp.scrollIntoView({block:'nearest'});
-  }
-  $$('.sz button',box).forEach(function(b){b.onclick=function(){if(open===b)close();else show(b)}});
-  $$('.ctabs button[data-m]',box).forEach(function(t){t.onclick=function(){
-    m=t.getAttribute('data-m'); close();
-    $$('.ctabs button',box).forEach(function(y){y.setAttribute('aria-pressed',y===t?'true':'false')});
-    var key={pirinc:['pirinc','pirinc','pirinc-uzun'],krom:['krom','krom','krom'],paslanmaz:['paslanmaz-kucuk','paslanmaz-kucuk','paslanmaz-kucuk']}[m];
-    $$('.rc img',box).forEach(function(im,i){
-      if(window.YKSIMG){im.setAttribute('data-i',key[i]);im.src=window.YKSIMG[key[i]]}else im.src='../assets/'+key[i]+'.webp'});
-  }});
-}
 var KEY='yks_cart', CART=[], memo='', toastT=0, onay=false;
 var ONAYB={
 tr:['Genel Güvenlik','Basınç ve Sıcaklık','Montaj ve Kurulum','Bakım ve Denetim','Uygulama Alanı','Değişiklik ve Modifikasyon'],
@@ -201,8 +131,10 @@ function stokOku(url){
   }).catch(function(){return false});
   return Promise.race([is,new Promise(function(ok){setTimeout(function(){ok(false)},4000)})]);
 }
-function iname(i){var D=window.YKS[lang];return i.t==='c'?D.c.ck+' '+i.c:D.mat[i.m][1]+' · G '+D.sizes[i.s]+'″ · '+num(i.v)+' '+D.bar+(i.o?' · '+D.other:'')}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(CART))}catch(e){} badge()}
+// urun adi: olcu, govde malzemesi ve acma basinci
+function pname(m,s,v){var D=window.YKS[lang];return D.sizes[s]+'″ '+D.mat[m][1].replace(/\s*\(.*\)$/,'')+' · '+num(v)+'\u00a0'+D.bar}
+function iname(i){var D=window.YKS[lang];return i.t==='c'?D.c.ck+' '+i.c:pname(i.m,i.s,i.v)+(i.o?' · '+D.other:'')}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(CART))}catch(e){} badge(); document.dispatchEvent(new Event('yks-cart'))}
 function count(){return CART.reduce(function(a,i){return a+i.q},0)}
 function total(){return CART.reduce(function(a,i){return a+i.q*unit(i)},0)}
 function badge(){var n=count();$$('.cn').forEach(function(b){b.textContent=n;b.hidden=!n})}
@@ -257,7 +189,7 @@ function cartOpen(){
       });
       govde.appendChild(ul);
       var bar=mk('div','sx-ara'), dev=mk('a','sx-ekle','+ '+S({tr:'Ürün ekle',en:'Add products',de:'Produkte hinzufügen',ru:'Добавить товары',es:'Añadir productos',fr:'Ajouter des produits',zh:'添加产品',ar:'إضافة منتجات'})), cl=mk('button','sx-bosalt',C.clear), emin=false, ilk;
-      cl.type='button'; dev.href='urunler.html'; dev.onclick=function(e){if(/^(urunler|pirinc|krom|paslanmaz|kompresor|silobas|ozel-urunler)$/.test(cur)){e.preventDefault();e.stopPropagation();d.close()}};
+      cl.type='button'; dev.href='urunler.html'; dev.onclick=function(e){if(cur==='urunler'){e.preventDefault();e.stopPropagation();d.close()}};
       cl.onclick=function(){if(emin){CART=[];onay=false;save();draw();return} emin=true; ilk=cl.textContent; cl.classList.add('emin'); cl.textContent=S({tr:'Boşaltmak için tekrar dokunun',en:'Tap again to empty',de:'Zum Leeren erneut tippen',ru:'Нажмите ещё раз',es:'Toque otra vez para vaciar',fr:'Touchez encore pour vider',zh:'再次点击清空',ar:'اضغط مرة أخرى للإفراغ'}); setTimeout(function(){emin=false;cl.classList.remove('emin');cl.textContent=ilk},4000)};
       bar.appendChild(dev); bar.appendChild(cl); govde.appendChild(bar);
       var FA={tr:['Adınız Soyadınız veya Firma Adı *','Siparişi veren kişi veya firma unvanı','Siparişinizi iletebilmemiz için lütfen adınızı soyadınızı veya firma adınızı yazın.','Notunuz (İsteğe Bağlı)','Teslimat veya ürünle ilgili eklemek istedikleriniz'],en:['Full name or company name *','Person or company placing the order','Please enter your name or company name so we can process your order.','Your note (optional)','Anything to add about delivery or products'],de:['Name oder Firmenname *','Besteller oder Firma','Bitte geben Sie Ihren Namen oder Firmennamen an, damit wir Ihre Bestellung bearbeiten können.','Ihre Nachricht (optional)','Hinweise zu Lieferung oder Produkten'],ru:['Имя и фамилия или название компании *','Заказчик или компания','Укажите ваше имя или название компании, чтобы мы могли обработать заказ.','Комментарий (необязательно)','Пожелания по доставке или товарам'],es:['Nombre y apellidos o empresa *','Persona o empresa que realiza el pedido','Indique su nombre o el de su empresa para que podamos tramitar el pedido.','Su nota (opcional)','Comentarios sobre la entrega o los productos'],fr:['Nom complet ou société *','Personne ou société qui commande','Veuillez indiquer votre nom ou celui de votre société pour que nous puissions traiter la commande.','Votre remarque (facultatif)','Précisions sur la livraison ou les produits'],zh:['姓名或公司名称 *','下单人或公司','请填写您的姓名或公司名称，以便我们处理订单。','备注（选填）','有关交货或产品的补充说明'],ar:['الاسم الكامل أو اسم الشركة *','الشخص أو الشركة صاحبة الطلب','يرجى كتابة اسمك أو اسم شركتك حتى نتمكن من معالجة طلبك.','ملاحظتك (اختياري)','ما تودّ إضافته حول التسليم أو المنتجات']};
@@ -405,7 +337,7 @@ function tcase(s){
   var w=s.split(' '); if(w.length>7)return s;
   return w.map(function(x,i){return (i&&/^(ve|ile|veya|bar|mm|de|da)$/.test(x))||/^(mbar|psi|kPa|atm|kg\/cm²)$/.test(x)||(w.length===1&&x==='bar')?x:x.replace(/^([("“]*)([a-zçğıöşü])/,function(_,p,c){return p+c.toLocaleUpperCase('tr')})}).join(' ');
 }
-var CAPSEL='h1,h2,h3,nav.main a,.stats span,footer a,button,a.btn,label>span,dt,th,.bc li,.ptabs a,summary,.owarn b,.go,.more b,.more small,.toast span';
+var CAPSEL='h1,h2,h3,nav.main a,.stats span,footer a,button,a.btn,label>span,dt,th,.bc li,summary,.owarn b,.go,.more b,.more small,.toast span';
 function caps(root){
   var tr=lang==='tr';
   $$(tr?CAPSEL:'.stats span',root).forEach(function(el){
@@ -414,120 +346,34 @@ function caps(root){
       var r=tr?tcase(t):t.charAt(0).toUpperCase()+t.slice(1); if(r!==t)n.nodeValue=v.replace(t,r)}
   });
 }
-function donPencere(){
-  var box=$('.finder'), p=box&&$('.p',box); if(!p)return;
-  var eski=$('dialog.donp',box); if(eski)eski.remove();
-  var T={tr:['Basınç Dönüştürücü','Basınç değeri','Birim','Bu basıncı kullan','Ürün seçiminde 0,1–65 bar arası değerler kullanılabilir.','Tüm dönüşüm tablosu','Kapat','Seçime aktarılacak değer:'],en:['Pressure converter','Pressure value','Unit','Use this pressure','Product selection covers 0.1–65 bar.','Full conversion table','Close','Value sent to the selector:'],de:['Druckumrechner','Druckwert','Einheit','Diesen Druck übernehmen','Die Produktauswahl deckt 0,1–65 bar ab.','Vollständige Umrechnungstabelle','Schließen','Übernommener Wert:'],ru:['Конвертер давления','Значение давления','Единица','Использовать это давление','Подбор изделий: от 0,1 до 65 бар.','Вся таблица пересчёта','Закрыть','Значение для подбора:'],es:['Conversor de presión','Valor de presión','Unidad','Usar esta presión','La selección cubre de 0,1 a 65 bar.','Tabla de conversión completa','Cerrar','Valor que se aplicará:'],fr:['Convertisseur de pression','Valeur de pression','Unité','Utiliser cette pression','La sélection couvre de 0,1 à 65 bar.','Tableau de conversion complet','Fermer','Valeur reportée :'],zh:['压力换算','压力值','单位','使用此压力','产品选型范围为 0.1–65 bar。','完整换算表','关闭','将填入选型的数值：'],ar:['محوّل الضغط','قيمة الضغط','الوحدة','استخدم هذا الضغط','اختيار المنتج يشمل 0.1–65 bar.','جدول التحويل الكامل','إغلاق','القيمة المنقولة إلى الاختيار:']}, t=T[lang]||T.en;
+// secim formunda acma basinci altinda asagi acilan basinc donusturucu (bayi paneliyle ayni)
+function donBag(){
+  var box=$('.finder'), p=box&&$('.p',box), r=$('.fin .r'); if(!p||!r||$('.convert',box))return;
+  var T={tr:['Basıncınız psi veya MPa mı?','Dönüştürün','Basınç değeri','Birim','Seçilen basınç','Ürün seçiminde 0,1–65 bar arası değerler kullanılabilir.'],en:['Pressure in psi or MPa?','Convert it','Pressure value','Unit','Selected pressure','Product selection covers 0.1–65 bar.'],de:['Druck in psi oder MPa?','Umrechnen','Druckwert','Einheit','Gewählter Druck','Die Produktauswahl deckt 0,1–65 bar ab.'],ru:['Давление в psi или МПа?','Пересчитайте','Значение давления','Единица','Выбранное давление','Подбор изделий: от 0,1 до 65 бар.'],es:['¿Presión en psi o MPa?','Conviértala','Valor de presión','Unidad','Presión seleccionada','La selección cubre de 0,1 a 65 bar.'],fr:['Pression en psi ou MPa ?','Convertissez','Valeur de pression','Unité','Pression choisie','La sélection couvre de 0,1 à 65 bar.'],zh:['压力单位是 psi 或 MPa？','点击换算','压力值','单位','已选压力','产品选型范围为 0.1–65 bar。'],ar:['الضغط بوحدة psi أو MPa؟','حوّله','قيمة الضغط','الوحدة','الضغط المختار','اختيار المنتج يشمل 0.1–65 bar.']}, t=T[lang]||T.en;
   var nokta=lang==='en'||lang==='zh'||lang==='ar';
   function yaz(x){var s=String(x);return nokta?s:s.replace('.',',')}
-  var d=mk('dialog','donp'), bas=mk('div','donp-h'), kapat=mk('button','','✕'), g=mk('div','donp-g'), l1=mk('label'), l2=mk('label'), v=mk('input'), u=mk('select'), son=mk('output'), not=mk('p'), kul=mk('button','btn brass',t[3]), tum=mk('a','',t[5]);
-  kapat.type=kul.type='button'; kapat.setAttribute('aria-label',t[6]); d.setAttribute('aria-label',t[0]);
-  bas.appendChild(mk('h3','',t[0])); bas.appendChild(kapat);
+  var kart=mk('div','convert'), ac=mk('button','convert-open'), govde=mk('div','convert-body'), ic=mk('div'), satir=mk('div','convert-row'), l1=mk('label'), l2=mk('label'), v=mk('input'), u=mk('select'), not=mk('p');
+  ac.type='button'; ac.setAttribute('aria-expanded','false'); ac.appendChild(mk('b','',t[0])); ac.appendChild(mk('small','',t[1]));
   v.type='text'; v.inputMode='decimal';
   [['psi',0.0689475729],['MPa',10],['kPa',0.01],['kg/cm²',0.980665],['atm',1.01325],['mbar',0.001]].forEach(function(k){var o=mk('option','',k[0]);o.value=k[1];u.appendChild(o)});
-  l1.appendChild(mk('span','',t[1])); l1.appendChild(v); l2.appendChild(mk('span','',t[2])); l2.appendChild(u); g.appendChild(l1); g.appendChild(l2);
-  son.setAttribute('aria-live','polite'); tum.href='donusturucu.html';
-  [bas,g,son,not,kul,tum].forEach(function(x){d.appendChild(x)}); box.appendChild(d);
-  var deger=null;
-  function hesap(){
-    var x=parseFloat(v.value.replace(',','.'))*+u.value, y=Math.round(x*10)/10;
-    deger=y>=0.1&&y<=65?y:null; kul.disabled=deger===null;
-    son.textContent=isFinite(x)?yaz(Number(x.toPrecision(4)))+' bar':'— bar';
-    not.textContent=isFinite(x)&&deger===null?t[4]:(deger!==null&&Math.abs(deger-x)>0.0005?t[7]+' '+yaz(deger)+' bar':'');
+  l1.appendChild(document.createTextNode(t[2])); l1.appendChild(v); l2.appendChild(document.createTextNode(t[3])); l2.appendChild(u); satir.appendChild(l1); satir.appendChild(l2);
+  not.setAttribute('aria-live','polite');
+  ic.appendChild(satir); ic.appendChild(not); govde.appendChild(ic); kart.appendChild(ac); kart.appendChild(govde);
+  r.parentNode.insertBefore(kart,r.nextSibling);
+  ac.onclick=function(e){e.stopPropagation();ac.setAttribute('aria-expanded',String(kart.classList.toggle('open')))};
+  function hesap(e){
+    if(e)e.stopPropagation();
+    var girilen=parseFloat(v.value.replace(',','.')), x=girilen*+u.value, y=Math.round(x*10)/10, uygun=y>=0.1&&y<=65;
+    not.textContent=''; not.className=uygun?'ok':'bad';
+    if(!isFinite(x))return;
+    if(!uygun){not.textContent=t[5];return}
+    var secilen=y<2?y:Math.round(x), sol=mk('span','',t[4]), ayrinti=mk('small','',yaz(girilen)+' '+u.options[u.selectedIndex].text+' = '+yaz(Number(x.toPrecision(4)))+' bar'), sonuc=mk('b','',yaz(secilen)+' bar');
+    ayrinti.dir=sonuc.dir='ltr'; sol.appendChild(ayrinti); not.appendChild(sol); not.appendChild(sonuc);
+    p.value=secilen; p.dispatchEvent(new Event('input'));
   }
-  v.oninput=u.onchange=hesap;
-  kapat.onclick=function(){d.close()};
-  d.onclick=function(e){if(e.target===d)d.close()};
-  d.onclose=function(){d.remove()};
-  kul.onclick=function(){if(deger===null)return;p.value=deger;p.dispatchEvent(new Event('input'));d.close()};
-  v.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();kul.click()}};
-  hesap(); d.showModal(); v.focus();
-}
-function donBag(){
-  var r=$('.fin .r'); if(!r)return;
-  var a=mk('a','donl'), tx=({tr:'Basıncınız psi veya MPa mı? Dönüştürün',en:'Pressure in psi or MPa? Convert it',de:'Druck in psi oder MPa? Umrechnen',ru:'Давление в psi или МПа? Пересчитайте',es:'¿Presión en psi o MPa? Conviértala',fr:'Pression en psi ou MPa ? Convertissez',zh:'压力单位是 psi 或 MPa？点击换算',ar:'الضغط بوحدة psi أو MPa؟ حوّله'}[lang]||'psi / MPa → bar');
-   var pt=tx.match(/^(.*?[?？؟])\s*(.*)$/)||[0,tx,'psi · MPa → bar'];
-   function ik(c,d){var n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),p=document.createElementNS(n,'path');s.setAttribute('class',c);s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',d);s.appendChild(p);return s}
-   var m=mk('span'); m.appendChild(mk('b','',pt[1])); m.appendChild(mk('small','',pt[2]));
-   a.appendChild(ik('ic','M4 8h14l-4-4M20 16H6l4 4')); a.appendChild(m); a.appendChild(ik('ic go','M9 5l7 7-7 7'));
-  a.href='donusturucu.html'; r.parentNode.insertBefore(a,r.nextSibling);
-   a.setAttribute('aria-haspopup','dialog');
-   a.onclick=function(e){e.preventDefault();e.stopPropagation();donPencere()};
-}
-function cekPanel(hedef,kaynak,baslik){
-  var D=window.YKS[lang], C=D.c, bar=mk('div','vo'), grid=mk('div','vg'); bar.setAttribute('aria-live','polite'); hedef.appendChild(bar); hedef.appendChild(grid);
-  function sec(code,ad,kutu){
-    $$('.vb',grid).forEach(function(y){y.setAttribute('aria-pressed',y===kutu?'true':'false')});
-    var fiyat=window.YKSC[code], yok=out({t:'c',c:code}), lab=mk('p','vs',baslik+' · '+ad), acts=mk('div','acts'), a=mk('button','btn brass',C.add); a.type='button';
-    bar.textContent=''; bar.appendChild(lab);
-    if(fiyat!=null){
-      lab.appendChild(mk('b','vu',money(fiyat)));
-      var row=mk('div','vr'), q=mk('div','vq'), st=mk('div','st'), mn=mk('button','','−'), inp=mk('input'), pl=mk('button','','+'), tot=mk('b','vt');
-      mn.type=pl.type='button'; mn.setAttribute('aria-label',C.qty+' −1'); pl.setAttribute('aria-label',C.qty+' +1'); inp.type='number'; inp.min=1; inp.value=1; inp.inputMode='numeric'; inp.setAttribute('aria-label',C.qty);
-      var yaz=function(){tot.textContent=C.total+': '+money(fiyat*qn(inp.value))+' '+D.vat};
-      mn.onclick=function(){inp.value=qn(qn(inp.value)-1);yaz()}; pl.onclick=function(){inp.value=qn(qn(inp.value)+1);yaz()}; inp.oninput=yaz; inp.onchange=function(){inp.value=qn(inp.value);yaz()}; yaz();
-      st.appendChild(mn); st.appendChild(inp); st.appendChild(pl); q.appendChild(mk('span','',C.qty)); q.appendChild(st); row.appendChild(q); row.appendChild(tot); bar.appendChild(row);
-      a.onclick=function(){cartAdd({t:'c',c:code},qn(inp.value))};
-      if(yok)mn.disabled=pl.disabled=inp.disabled=true;
-    }else{a.textContent=C.ask; a.onclick=function(){window.open(wa(D.hello+' '+ad),'_blank','noopener')}}
-    if(yok){a.disabled=true;a.className='btn yokbtn';a.textContent=C.nostock}
-    acts.appendChild(a); bar.appendChild(acts); caps(bar);
-  }
-  var ilk=null;
-  kaynak.forEach(function(src){
-    var code=src.getAttribute('data-chk'), ad=($('b',src)||src).textContent, yok=out({t:'c',c:code}), fiyat=window.YKSC[code], b=mk('button','vb'+(yok?' yok':''));
-    b.type='button'; b.setAttribute('aria-pressed','false'); b.appendChild(mk('span','',ad)); b.appendChild(mk('b','',fiyat!=null?money(fiyat):C.ask)); if(yok)b.appendChild(mk('em','',C.nostock));
-    b.onclick=function(){sec(code,ad,b)}; grid.appendChild(b); if(!ilk&&!yok&&fiyat!=null)ilk=b;
-  });
-  if(ilk||grid.firstChild)(ilk||grid.firstChild).click();
-}
-function cekSayfasi(){
-  $$('main ul.models.priced').forEach(function(ul){
-    var k=$$('button[data-chk]',ul); if(!k.length)return;
-    var p=mk('div','vp r1 ck-alan'), h=$('main .phead h1'); ul.replaceWith(p); cekPanel(p,k,h?h.textContent:'');
-  });
-}
-function cekAdet(){
-  $$('button[data-chk]').forEach(function(eski){
-    var em=$('em',eski); if(!em)return;
-    var code=eski.getAttribute('data-chk'), yok=out({t:'c',c:code}), k=mk('div','chkc'), q=mk('div','vq'), st=mk('div','st'), inp=mk('input'), add=mk('button',yok?'btn yokbtn':'btn brass',em.textContent);
-    inp.type='number'; inp.min=1; inp.value=1; inp.setAttribute('inputmode','numeric'); inp.setAttribute('aria-label',code);
-    function n(){return Math.min(9999,Math.max(1,parseInt(inp.value,10)||1))}
-    function dugme(t,d){var b=mk('button','',t);b.type='button';b.setAttribute('aria-label',code+' '+t);b.onclick=function(){inp.value=n()+d;inp.value=n()};b.disabled=yok;return b}
-    inp.onchange=function(){inp.value=n()};
-    st.appendChild(dugme('−',-1)); st.appendChild(inp); st.appendChild(dugme('+',1)); q.appendChild(st);
-    inp.disabled=yok; add.disabled=yok; add.type='button'; add.onclick=function(){cartAdd({t:'c',c:code},n())};
-    if(yok){add.textContent=window.YKS[lang].c.nostock}
-    else if(window.YKSC[code]==null){q.hidden=true; add.textContent=window.YKS[lang].c.ask; add.onclick=function(){window.open(wa(window.YKS[lang].hello+' '+(($('b',k)||{}).textContent||code)),'_blank','noopener')}}
-    Array.prototype.slice.call(eski.children).forEach(function(c){if(c!==em)k.appendChild(c)});
-    k.appendChild(q); k.appendChild(add); eski.replaceWith(k);
-    var fiyat=window.YKSC[code];
-    if(!yok&&fiyat!=null){
-      var tt=mk('p','ctt'), yaz=function(){var D=window.YKS[lang];tt.textContent=D.c.total+': '+money(fiyat*n())+' '+D.vat};
-      tt.setAttribute('aria-live','polite'); inp.addEventListener('input',yaz); inp.addEventListener('change',yaz);
-      $$('button',st).forEach(function(b){b.addEventListener('click',yaz)}); yaz(); k.appendChild(tt);
-    }
-  });
-}
-function urunBagla(){
-  var cat=$('.cat'), tabs=cat&&$('.ctabs.bes',cat); if(!tabs)return;
-  var rcs=$('.rcs',cat), intro=$('.intro',cat), panels=$$('.ckp',cat), op=$('main .ozp');
-  panels.forEach(function(p){
-    var liste=$('.cek-liste',p); if(!liste)return;
-    var kaynak=$$('li',liste).map(function(li){var x=mk('div');x.setAttribute('data-chk',li.getAttribute('data-kod'));x.appendChild(mk('b','',li.textContent));return x});
-    liste.remove(); cekPanel(p,kaynak,p.getAttribute('data-baslik')); caps(p);
-  });
-  if(op){panels.push(op); catalogue($('.cat',op)); caps(op)}
-  function goster(p){panels.forEach(function(x){x.hidden=x!==p});rcs.hidden=!!p;intro.hidden=!!p;var not=$(':scope>p.small',cat);if(not)not.hidden=!!p&&p.classList.contains('ozp')}
-  $$('button',tabs).forEach(function(b,i){
-    var k=i-$$('button[data-m]',tabs).length;
-    b.addEventListener('click',function(){
-      if(k<0){goster(null);return}
-      var x=$('.vp:not(.ckp) .vx',cat); if(x&&!$('.vp:not(.ckp)',cat).hidden)x.click();
-      $$('button',tabs).forEach(function(y){y.setAttribute('aria-pressed',y===b?'true':'false')});
-      goster(panels[k]); b.focus();
-    });
-  });
+  v.addEventListener('input',hesap); u.addEventListener('input',hesap); u.addEventListener('change',hesap);
+  v.addEventListener('change',function(e){e.stopPropagation()});
+  v.onkeydown=function(e){if(e.key==='Enter')e.preventDefault()};
 }
 function bagla(){
   document.addEventListener('submit',function(e){if(!e.target.getAttribute('action'))e.preventDefault()});
@@ -537,18 +383,15 @@ function bagla(){
     $$('.chips button').forEach(function(x){x.classList.toggle('on',x===c)});
     var city=c.getAttribute('data-city');$$('.dealers li').forEach(function(li){li.hidden=!!city&&li.getAttribute('data-city')!==city});
   })});
-  donBag(); finder(); catalogue(); urunBagla(); conv(); marquee(); counters(); badge();
-  cekSayfasi(); $$('[data-chk]').forEach(function(b){b.onclick=function(){cartAdd({t:'c',c:b.getAttribute('data-chk')},1)}}); cekAdet();
+  donBag(); finder(); conv(); marquee(); counters(); badge();
 }
+// urunler sayfasindaki liste (liste.js) icin
+function satirBul(i){var k=keyOf(i);return CART.filter(function(x){return keyOf(x)===k})[0]}
+window.YKSAPI={lang:lang,open:cartOpen,price:price,rng:rng,money:money,num:num,pname:pname,wa:wa,out:out,
+  qty:function(i){var h=satirBul(i);return h?h.q:0},
+  set:function(i,q){var h=satirBul(i); if(q<1){if(h)CART.splice(CART.indexOf(h),1)} else if(h)h.q=qn(q); else{var y={t:i.t,q:qn(q)};if(i.t==='c')y.c=i.c;else{y.m=i.m;y.s=i.s;y.v=i.v}CART.push(y)} save()},
+  total:function(){return {adet:count(),tutar:total()}}};
 var cur=(/\/sertifika\//.test(location.pathname)?'sertifika':location.pathname.replace(/^.*\//,'').replace(/\.html$/,'')||'index');
-function ozelSec(m){
-  var cat=$('main .cat.ara'), b=cat&&cur==='ozel-urunler'&&/^(pirinc|krom|paslanmaz)$/.test(m)&&$('.ctabs button[data-m="'+m+'"]',cat); if(b){b.click(); basaAl(null)}
-}
-function ozelBagla(){
-  ozelSec(location.hash.slice(1)); window.addEventListener('hashchange',function(){ozelSec(location.hash.slice(1))});
-  // ayni sayfadaki baglanti: sekmeyi sec, acik menuyu kapat
-  document.addEventListener('click',function(e){var a=e.target.closest('a[href^="ozel-urunler.html#"]'); if(!a||cur!=='ozel-urunler')return; e.preventDefault(); var b=document.querySelector('.burger[aria-expanded="true"]'); if(b)b.click(); ozelSec(a.hash.slice(1)); history.replaceState(null,'',a.hash)});
-}
 function basaAl(el){
   var h=document.documentElement; h.style.scrollBehavior='auto';
   function git(){if(el&&el.isConnected)el.scrollIntoView(); else{window.scrollTo(0,0); h.scrollTop=0; document.body.scrollTop=0}}
@@ -569,7 +412,6 @@ document.addEventListener('click',function(ev){
 });
 bagla();
 var hh=location.hash&&document.getElementById(location.hash.slice(1)); if(hh) basaAl(hh);
-ozelBagla();
 stokOku('../urun-listesi.xlsx').then(function(degisti){ if(degisti){ try{sessionStorage.setItem('yksstok',JSON.stringify(window.YKSOUT))}catch(e){return} location.reload() } });
 })();
 ;/*ar-aralik*/(function(){var re=/\d[\d.,\/″"]*(?:\s?(?:bar|mm|°C))?\s?[–-]\s?\d[\d.,\/″"]*(?:\s?(?:bar|mm|°C|%))?/g;
