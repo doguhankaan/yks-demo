@@ -413,9 +413,16 @@ function bayiOpen(){
   var sol=mk('section','bayi-d-sol'), foto=mk('img');
   foto.src=bayiFoto(taban); foto.alt=''; sol.appendChild(foto);
   var f=mk('form'), logo=mk('img'); logo.src=taban; logo.alt='YKS'; f.appendChild(logo); f.appendChild(mk('h2','',T[7]));
-  [['kod','text',T[1],'username'],['sifre','password',T[2],'current-password']].forEach(function(a){
-    var l=mk('label','',a[2]), i=mk('input'); i.name=a[0]; i.type=a[1]; i.autocomplete=a[3]; i.required=true; l.appendChild(i); f.appendChild(l)});
-    var u=mk('p','bayi-d-uyari',T[5]); u.setAttribute('role','alert'); u.hidden=true; f.appendChild(u);
+  function ikon(p){var e=mk('span','bayi-d-ik'); e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>'; return e}
+  [['kod','text',T[1],'username','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20a7 7 0 0 1 14 0'],['sifre','password',T[2],'current-password','M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3']].forEach(function(a){
+    var l=mk('label','',a[2]), k2=mk('div','bayi-d-alan'), i=mk('input'); i.name=a[0]; i.type=a[1]; i.autocomplete=a[3]; i.required=true;
+    k2.appendChild(ikon(a[4])); k2.appendChild(i); l.appendChild(k2); f.appendChild(l);
+    if(a[1]!=='password')return;
+    var goz=mk('button','bayi-d-goz'); goz.setAttribute('aria-label',T[2]); goz.setAttribute('aria-pressed','false');
+    goz.appendChild(ikon('M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'));
+    goz.onclick=function(){var ac=i.type==='password'; i.type=ac?'text':'password'; goz.setAttribute('aria-pressed',ac)};
+    k2.appendChild(goz)});
+  var u=mk('p','bayi-d-uyari',T[5]); u.setAttribute('role','alert'); u.hidden=true; f.appendChild(u);
   var g=mk('button','btn brass',T[3]); g.type='submit'; f.appendChild(g);
   var davet=mk('div','bayi-d-davet'), git=mk('a','',T[8]); git.href='bayiler.html#bayilik';
   git.addEventListener('click',function(){d.close()});
