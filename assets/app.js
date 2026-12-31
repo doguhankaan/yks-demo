@@ -427,8 +427,8 @@ function bayiOpen(){
   var davet=mk('div','bayi-d-davet'), git=mk('a','',T[8]); git.href='bayiler.html#bayilik';
   git.addEventListener('click',function(){d.close()});
   davet.appendChild(mk('p','',T[4])); davet.appendChild(git); f.appendChild(davet);
-  // Henüz hesap yok: her deneme hatalı sayılır, bilgiler gönderilmez ve saklanmaz
-  f.addEventListener('submit',function(e){e.preventDefault(); f.elements.sifre.value=''; u.hidden=false; f.elements.sifre.focus()});
+  // Geçici tek hesap: tarayıcıda denetlenir, gerçek güvenlik için sunucu gerekir
+  f.addEventListener('submit',function(e){e.preventDefault(); if(f.elements.kod.value.trim()==='12354'&&f.elements.sifre.value==='12354'){sessionStorage.setItem('yksbayi',lang); location.href='../bayi/index.html'; return} f.elements.sifre.value=''; u.hidden=false; f.elements.sifre.focus()});
   f.addEventListener('input',function(){u.hidden=true});
   var sag=mk('section','bayi-d-sag'); sag.appendChild(f);
   d.appendChild(k); d.appendChild(sol); d.appendChild(sag);
