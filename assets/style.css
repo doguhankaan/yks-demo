@@ -1936,7 +1936,7 @@ html:not([lang=tr]):not([dir=rtl]) #app#app#app#app#app main:has(.blist) .phead.
 .bayi-d h2{margin:0 0 6px;padding-top:14px;border-top:1px solid var(--line);font-size:1.7rem;text-align:center;color:var(--navy)}
 .bayi-d h2::after{content:none}
 .bayi-d form p{margin:0;color:var(--muted)}
-.bayi-d form .bayi-d-alt{margin-bottom:16px;text-align:center;font-size:.92rem;line-height:1.45}
+.bayi-d form .bayi-d-alt{margin-bottom:16px;white-space:pre-line;text-align:center;font-size:1rem;font-weight:600;line-height:1.45}
 .bayi-d-davet{padding-top:14px;border-top:1px solid var(--line);text-align:center}
 .bayi-d form .bayi-d-davet p{margin-bottom:12px}
 .bayi-d-davet a{display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid var(--navy);border-radius:10px;color:var(--navy);font-weight:600;text-decoration:none}
