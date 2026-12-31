@@ -1944,7 +1944,7 @@ html:not([lang=tr]):not([dir=rtl]) #app#app#app#app#app main:has(.blist) .phead.
 .bayi-d label{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;font-weight:500}
 .bayi-d input{height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:inherit}
 .bayi-d .btn{width:100%;justify-content:center;margin:4px 0 16px}
-.bayi-d form .bayi-d-uyari{margin-bottom:12px;padding:10px 14px;border-radius:10px;background:#fdf2d8;color:var(--ink)}
+.bayi-d form .bayi-d-uyari{margin-bottom:12px;padding:10px 14px;border:1px solid #e5a3a3;border-radius:10px;background:#fdecec;color:#9b1c1c;text-align:center;font-weight:600}
 .bayi-d [hidden]{display:none}
 .bayi-d-x{position:fixed;z-index:1;top:10px;right:10px;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);font-size:1rem;cursor:pointer}
 [dir=rtl] .bayi-d-x{right:auto;left:10px}

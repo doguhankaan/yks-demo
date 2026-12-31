@@ -397,14 +397,14 @@ function basaAl(el){
   function git(){if(el&&el.isConnected)el.scrollIntoView(); else{window.scrollTo(0,0); h.scrollTop=0; document.body.scrollTop=0}}
   git(); requestAnimationFrame(git); setTimeout(function(){git(); h.style.scrollBehavior=''},120);
 }
-var BAYI={tr:['Bayi Girişi','Bayi kodu','Şifre','Giriş yap','YKS yetkili bayilik ve iş ortaklığı için başvurun.','Bayi Portalı çok yakında hizmetinizde. Hesap talebiniz için bizi arayabilirsiniz.','Kapat','YKS Basınçlı Hava Sistemleri\nYetkili Bayi Paneli','Bayimiz olun'],
-  en:['Dealer Login','Dealer code','Password','Sign in','Apply for YKS authorised dealership and business partnership.','The Dealer Portal will be available very soon. Please call us to request an account.','Close','YKS Compressed Air Systems\nAuthorised Dealer Panel','Become our dealer'],
-  de:['Händler-Login','Händlercode','Passwort','Anmelden','Bewerben Sie sich als autorisierter YKS-Händler und Geschäftspartner.','Das Händlerportal steht Ihnen in Kürze zur Verfügung. Für ein Konto rufen Sie uns bitte an.','Schließen','YKS Druckluftsysteme\nPanel für autorisierte Händler','Händler werden'],
-  ru:['Вход для дилеров','Код дилера','Пароль','Войти','Подайте заявку на официальное дилерство и партнёрство с YKS.','Дилерский портал скоро будет доступен. Для получения учётной записи позвоните нам.','Закрыть','YKS Compressed Air Systems\nПанель официального дилера','Стать дилером'],
-  es:['Acceso distribuidores','Código de distribuidor','Contraseña','Entrar','Solicite la distribución autorizada y la colaboración comercial de YKS.','El portal de distribuidores estará disponible muy pronto. Llámenos para solicitar una cuenta.','Cerrar','YKS Compressed Air Systems\nPanel de distribuidores autorizados','Hágase distribuidor'],
-  fr:['Espace revendeur','Code revendeur','Mot de passe','Se connecter','Présentez votre demande de partenariat et de revente agréée YKS.','Le portail revendeurs sera bientôt disponible. Appelez-nous pour demander un compte.','Fermer','YKS Compressed Air Systems\nEspace revendeurs agréés','Devenez revendeur'],
-  ar:['دخول الوكلاء','رمز الوكيل','كلمة المرور','دخول','تقدّموا بطلب الوكالة المعتمدة والشراكة التجارية مع YKS.','ستكون بوابة الوكلاء متاحة قريباً جداً. يرجى الاتصال بنا لطلب حساب.','إغلاق','أنظمة الهواء المضغوط YKS\nلوحة الوكلاء المعتمدين','كن وكيلنا'],
-  zh:['经销商登录','经销商代码','密码','登录','欢迎申请 YKS 授权经销与商业合作。','经销商门户即将开放。如需账户，请致电我们。','关闭','YKS 压缩空气系统\n授权经销商后台','成为经销商']};
+var BAYI={tr:['Bayi Girişi','Bayi kodu','Şifre','Giriş yap','YKS yetkili bayilik ve iş ortaklığı için başvurun.','Bayi kodunuz veya şifreniz hatalı.','Kapat','YKS Basınçlı Hava Sistemleri\nYetkili Bayi Paneli','Bayimiz olun'],
+  en:['Dealer Login','Dealer code','Password','Sign in','Apply for YKS authorised dealership and business partnership.','Incorrect dealer code or password.','Close','YKS Compressed Air Systems\nAuthorised Dealer Panel','Become our dealer'],
+  de:['Händler-Login','Händlercode','Passwort','Anmelden','Bewerben Sie sich als autorisierter YKS-Händler und Geschäftspartner.','Händlercode oder Passwort ist falsch.','Schließen','YKS Druckluftsysteme\nPanel für autorisierte Händler','Händler werden'],
+  ru:['Вход для дилеров','Код дилера','Пароль','Войти','Подайте заявку на официальное дилерство и партнёрство с YKS.','Неверный код дилера или пароль.','Закрыть','YKS Compressed Air Systems\nПанель официального дилера','Стать дилером'],
+  es:['Acceso distribuidores','Código de distribuidor','Contraseña','Entrar','Solicite la distribución autorizada y la colaboración comercial de YKS.','El código de distribuidor o la contraseña son incorrectos.','Cerrar','YKS Compressed Air Systems\nPanel de distribuidores autorizados','Hágase distribuidor'],
+  fr:['Espace revendeur','Code revendeur','Mot de passe','Se connecter','Présentez votre demande de partenariat et de revente agréée YKS.','Code revendeur ou mot de passe incorrect.','Fermer','YKS Compressed Air Systems\nEspace revendeurs agréés','Devenez revendeur'],
+  ar:['دخول الوكلاء','رمز الوكيل','كلمة المرور','دخول','تقدّموا بطلب الوكالة المعتمدة والشراكة التجارية مع YKS.','رمز الوكيل أو كلمة المرور غير صحيحة.','إغلاق','أنظمة الهواء المضغوط YKS\nلوحة الوكلاء المعتمدين','كن وكيلنا'],
+  zh:['经销商登录','经销商代码','密码','登录','欢迎申请 YKS 授权经销与商业合作。','经销商代码或密码错误。','关闭','YKS 压缩空气系统\n授权经销商后台','成为经销商']};
 function bayiFoto(logo){return logo.replace(/logo\.png.*$/,'hakkimizda-uretim.webp')}
 function bayiOpen(){
   var T=BAYI[lang]||BAYI.en, d=mk('dialog','bayi-d'), k=mk('button','bayi-d-x','✕');
@@ -415,13 +415,14 @@ function bayiOpen(){
   var f=mk('form'), logo=mk('img'); logo.src=taban; logo.alt='YKS'; f.appendChild(logo); f.appendChild(mk('h2','',T[7]));
   [['kod','text',T[1],'username'],['sifre','password',T[2],'current-password']].forEach(function(a){
     var l=mk('label','',a[2]), i=mk('input'); i.name=a[0]; i.type=a[1]; i.autocomplete=a[3]; i.required=true; l.appendChild(i); f.appendChild(l)});
+    var u=mk('p','bayi-d-uyari',T[5]); u.setAttribute('role','alert'); u.hidden=true; f.appendChild(u);
   var g=mk('button','btn brass',T[3]); g.type='submit'; f.appendChild(g);
-  var u=mk('p','bayi-d-uyari',T[5]); u.setAttribute('role','alert'); u.hidden=true; f.appendChild(u);
   var davet=mk('div','bayi-d-davet'), git=mk('a','',T[8]); git.href='bayiler.html#bayilik';
   git.addEventListener('click',function(){d.close()});
   davet.appendChild(mk('p','',T[4])); davet.appendChild(git); f.appendChild(davet);
-  // Sunucu kurulana kadar hiçbir bilgi gönderilmez ve saklanmaz
-  f.addEventListener('submit',function(e){e.preventDefault(); f.elements.sifre.value=''; u.hidden=false});
+  // Henüz hesap yok: her deneme hatalı sayılır, bilgiler gönderilmez ve saklanmaz
+  f.addEventListener('submit',function(e){e.preventDefault(); f.elements.sifre.value=''; u.hidden=false; f.elements.sifre.focus()});
+  f.addEventListener('input',function(){u.hidden=true});
   var sag=mk('section','bayi-d-sag'); sag.appendChild(f);
   d.appendChild(k); d.appendChild(sol); d.appendChild(sag);
   d.addEventListener('close',function(){d.remove()});
