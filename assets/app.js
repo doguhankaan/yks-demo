@@ -405,12 +405,15 @@ var BAYI={tr:['Bayi Girişi','Bayi Portalı','Yetkili bayilerimize özel teklif 
   fr:['Espace revendeur','Portail revendeurs','La plateforme de devis et de commandes réservée à nos revendeurs agréés. Créez vos devis pro forma et gérez vos commandes en un seul lieu.','Connexion','Code revendeur','Mot de passe','Se connecter','Demandes de partenariat et de compte :','Le portail revendeurs sera bientôt disponible. Appelez-nous pour demander un compte.','Fermer'],
   ar:['دخول الوكلاء','بوابة الوكلاء','منصة عروض الأسعار والطلبات المخصصة لوكلائنا المعتمدين. أنشئوا عروض الأسعار الأولية وأديروا طلباتكم من مكان واحد.','تسجيل الدخول','رمز الوكيل','كلمة المرور','دخول','لطلبات الوكالة والحسابات:','ستكون بوابة الوكلاء متاحة قريباً جداً. يرجى الاتصال بنا لطلب حساب.','إغلاق'],
   zh:['经销商登录','经销商门户','面向授权经销商的报价与订购平台。在此生成形式发票报价，并集中管理您的订单。','登录','经销商代码','密码','登录','经销合作与账户申请：','经销商门户即将开放。如需账户，请致电我们。','关闭']};
+function bayiFoto(logo){return logo.replace(/logo\.png.*$/,'hakkimizda-uretim.webp')}
 function bayiOpen(){
   var T=BAYI[lang]||BAYI.en, d=mk('dialog','bayi-d'), k=mk('button','bayi-d-x','✕');
   k.setAttribute('aria-label',T[9]); k.onclick=function(){d.close()};
-  var sol=mk('section','bayi-d-sol'), logo=mk('img'); logo.src=$('.top .logo img').src; logo.alt='YKS';
-  sol.appendChild(logo); sol.appendChild(mk('h2','',T[1])); sol.appendChild(mk('p','',T[2])); sol.appendChild(mk('p','','CE 2354 · TÜV Austria · ISO 9001:2015'));
-  var f=mk('form'); f.appendChild(mk('h3','',T[3]));
+  var taban=$('.top .logo img').src;
+  var sol=mk('section','bayi-d-sol'), foto=mk('img'), yazi=mk('div');
+  foto.src=bayiFoto(taban); foto.alt='';
+  yazi.appendChild(mk('h2','',T[1])); yazi.appendChild(mk('p','',T[2])); sol.appendChild(foto); sol.appendChild(yazi);
+  var f=mk('form'), logo=mk('img'); logo.src=taban; logo.alt='YKS'; f.appendChild(logo); f.appendChild(mk('h3','',T[3]));
   [['kod','text',T[4],'username'],['sifre','password',T[5],'current-password']].forEach(function(a){
     var l=mk('label','',a[2]), i=mk('input'); i.name=a[0]; i.type=a[1]; i.autocomplete=a[3]; i.required=true; l.appendChild(i); f.appendChild(l)});
   var g=mk('button','btn brass',T[6]); g.type='submit'; f.appendChild(g);
@@ -418,7 +421,8 @@ function bayiOpen(){
   var alt=mk('p','',T[7]+' '), tel=mk('a','','+90 212 438 48 56'); tel.href='tel:+902124384856'; tel.dir='ltr'; alt.appendChild(tel); f.appendChild(alt);
   // Sunucu kurulana kadar hiçbir bilgi gönderilmez ve saklanmaz
   f.addEventListener('submit',function(e){e.preventDefault(); f.elements.sifre.value=''; u.hidden=false});
-  d.appendChild(k); d.appendChild(sol); d.appendChild(f);
+  var sag=mk('section','bayi-d-sag'); sag.appendChild(f);
+  d.appendChild(k); d.appendChild(sol); d.appendChild(sag);
   d.addEventListener('close',function(){d.remove()});
   document.body.appendChild(d); d.showModal();
 }

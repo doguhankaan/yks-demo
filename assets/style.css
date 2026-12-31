@@ -1926,21 +1926,26 @@ html:not([lang=tr]):not([dir=rtl]) #app#app#app#app#app main:has(.blist) .phead.
 .top .bayib{flex:none;display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);cursor:pointer}
 .top .bayib:hover{border-color:var(--navy)}
 .bayi-d{width:100%;max-width:100%;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#fff;color:var(--ink);overflow-y:auto}
-.bayi-d[open]{display:flex;flex-wrap:wrap}
-.bayi-d section,.bayi-d form{flex:1 1 320px;display:flex;flex-direction:column;justify-content:center;padding:32px 24px}
-.bayi-d-sol{background:var(--navy);color:#fff}
-.bayi-d section>*,.bayi-d form>*{width:100%;max-width:360px;margin-inline:auto}
-.bayi-d .bayi-d-sol img{width:150px;margin:0 auto 20px;padding:10px;border-radius:8px;background:#fff;align-self:center}
-.bayi-d h2{margin-block:0 12px;font-size:1.6rem;color:#fff}
+.bayi-d[open]{display:grid;grid-template-rows:minmax(230px,34%) auto}
+@media(min-width:900px){.bayi-d[open]{grid-template-columns:1.2fr 1fr;grid-template-rows:100%}}
+.bayi-d-sol{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;overflow:hidden;background:var(--navy);color:#fff}
+.bayi-d-sol>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bayi-d-sol::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0c1f4a26 0%,#0c1f4ab3 55%,#0c1f4af5 100%)}
+.bayi-d-sol>div{position:relative;z-index:1;max-width:520px;padding-inline-start:18px;border-inline-start:4px solid var(--brass)}
+.bayi-d h2{margin:0 0 8px;font-size:1.8rem;color:#fff}
 .bayi-d h2::after{content:none}
-.bayi-d h3{margin-block:0 16px;font-size:1.3rem;color:var(--navy)}
-.bayi-d p{margin-block:0 12px}
-.bayi-d form p{color:var(--muted)}
+.bayi-d-sol p{margin:0;line-height:1.55;color:#e6eaf4}
+.bayi-d-sag{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;background:#f4f6f9}
+.bayi-d form{width:100%;max-width:440px;padding:28px 24px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 1px 2px #0c1f4a14,0 24px 48px -28px #0c1f4a80}
+.bayi-d form>img{display:block;width:260px;max-width:100%;height:auto;margin:0 auto 20px}
+.bayi-d h3{margin:0 0 16px;padding-top:18px;border-top:1px solid var(--line);font-size:1.3rem;color:var(--navy)}
+.bayi-d form p{margin:0;color:var(--muted)}
 .bayi-d form a{white-space:nowrap}
+@media(min-width:900px){.bayi-d-sol{padding:56px}.bayi-d h2{font-size:2.4rem}.bayi-d form{padding:40px}.bayi-d form>img{width:300px}}
 .bayi-d label{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;font-weight:500}
 .bayi-d input{height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:inherit}
-.bayi-d .btn{justify-content:center;margin-block:4px 16px}
-.bayi-d form .bayi-d-uyari{padding:10px 14px;border-radius:10px;background:#fdf2d8;color:var(--ink)}
+.bayi-d .btn{width:100%;justify-content:center;margin:4px 0 16px}
+.bayi-d form .bayi-d-uyari{margin-bottom:12px;padding:10px 14px;border-radius:10px;background:#fdf2d8;color:var(--ink)}
 .bayi-d [hidden]{display:none}
 .bayi-d-x{position:fixed;z-index:1;top:10px;right:10px;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);font-size:1rem;cursor:pointer}
 [dir=rtl] .bayi-d-x{right:auto;left:10px}
