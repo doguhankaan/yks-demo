@@ -1926,17 +1926,21 @@ html:not([lang=tr]):not([dir=rtl]) #app#app#app#app#app main:has(.blist) .phead.
 .top .bayib{flex:none;display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);cursor:pointer}
 .top .bayib:hover{border-color:var(--navy)}
 .bayi-d{width:100%;max-width:100%;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#fff;color:var(--ink);overflow-y:auto}
-.bayi-d[open]{display:grid;grid-template-rows:200px auto}
+.bayi-d[open]{display:grid;grid-template-rows:130px auto}
 @media(min-width:900px){.bayi-d[open]{grid-template-columns:1.2fr 1fr;grid-template-rows:100%}}
 .bayi-d-sol{position:relative;overflow:hidden;background:var(--navy)}
 .bayi-d-sol>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bayi-d-sag{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;background:#f4f6f9}
-.bayi-d form{width:100%;max-width:440px;padding:28px 24px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 1px 2px #0c1f4a14,0 24px 48px -28px #0c1f4a80}
-.bayi-d form>img{display:block;width:260px;max-width:100%;height:auto;margin:0 auto 20px}
-.bayi-d h2{margin:0 0 20px;padding-top:20px;border-top:1px solid var(--line);font-size:1.7rem;text-align:center;color:var(--navy)}
+.bayi-d-sag{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;background:#f4f6f9}
+.bayi-d form{width:100%;max-width:440px;padding:20px 24px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 1px 2px #0c1f4a14,0 24px 48px -28px #0c1f4a80}
+.bayi-d form>img{display:block;width:220px;max-width:100%;height:auto;margin:0 auto 16px}
+.bayi-d h2{margin:0 0 6px;padding-top:14px;border-top:1px solid var(--line);font-size:1.7rem;text-align:center;color:var(--navy)}
 .bayi-d h2::after{content:none}
 .bayi-d form p{margin:0;color:var(--muted)}
-.bayi-d form a{white-space:nowrap}
+.bayi-d form .bayi-d-alt{margin-bottom:16px;text-align:center;font-size:.92rem;line-height:1.45}
+.bayi-d-davet{padding-top:14px;border-top:1px solid var(--line);text-align:center}
+.bayi-d form .bayi-d-davet p{margin-bottom:12px}
+.bayi-d-davet a{display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid var(--navy);border-radius:10px;color:var(--navy);font-weight:600;text-decoration:none}
+.bayi-d-davet a:hover{background:var(--navy);color:#fff}
 @media(min-width:900px){.bayi-d form{padding:40px}.bayi-d form>img{width:300px}}
 .bayi-d label{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;font-weight:500}
 .bayi-d input{height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:inherit}

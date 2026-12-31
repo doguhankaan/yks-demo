@@ -397,14 +397,14 @@ function basaAl(el){
   function git(){if(el&&el.isConnected)el.scrollIntoView(); else{window.scrollTo(0,0); h.scrollTop=0; document.body.scrollTop=0}}
   git(); requestAnimationFrame(git); setTimeout(function(){git(); h.style.scrollBehavior=''},120);
 }
-var BAYI={tr:['Bayi Girişi','Bayi kodu','Şifre','Giriş yap','Bayilik ve hesap talepleri için:','Bayi Portalı çok yakında hizmetinizde. Hesap talebiniz için bizi arayabilirsiniz.','Kapat'],
-  en:['Dealer Login','Dealer code','Password','Sign in','For dealership and account requests:','The Dealer Portal will be available very soon. Please call us to request an account.','Close'],
-  de:['Händler-Login','Händlercode','Passwort','Anmelden','Für Händler- und Kontoanfragen:','Das Händlerportal steht Ihnen in Kürze zur Verfügung. Für ein Konto rufen Sie uns bitte an.','Schließen'],
-  ru:['Вход для дилеров','Код дилера','Пароль','Войти','По вопросам дилерства и учётных записей:','Дилерский портал скоро будет доступен. Для получения учётной записи позвоните нам.','Закрыть'],
-  es:['Acceso distribuidores','Código de distribuidor','Contraseña','Entrar','Solicitudes de distribución y cuentas:','El portal de distribuidores estará disponible muy pronto. Llámenos para solicitar una cuenta.','Cerrar'],
-  fr:['Espace revendeur','Code revendeur','Mot de passe','Se connecter','Demandes de partenariat et de compte :','Le portail revendeurs sera bientôt disponible. Appelez-nous pour demander un compte.','Fermer'],
-  ar:['دخول الوكلاء','رمز الوكيل','كلمة المرور','دخول','لطلبات الوكالة والحسابات:','ستكون بوابة الوكلاء متاحة قريباً جداً. يرجى الاتصال بنا لطلب حساب.','إغلاق'],
-  zh:['经销商登录','经销商代码','密码','登录','经销合作与账户申请：','经销商门户即将开放。如需账户，请致电我们。','关闭']};
+var BAYI={tr:['Bayi Girişi','Bayi kodu','Şifre','Giriş yap','YKS yetkili bayi ağına katılın.','Bayi Portalı çok yakında hizmetinizde. Hesap talebiniz için bizi arayabilirsiniz.','Kapat','Yetkili bayilerimize özel teklif ve sipariş platformu','Bayimiz olun'],
+  en:['Dealer Login','Dealer code','Password','Sign in','Join the YKS authorised dealer network.','The Dealer Portal will be available very soon. Please call us to request an account.','Close','Quotation and ordering platform for authorised dealers','Become our dealer'],
+  de:['Händler-Login','Händlercode','Passwort','Anmelden','Werden Sie Teil des YKS-Händlernetzes.','Das Händlerportal steht Ihnen in Kürze zur Verfügung. Für ein Konto rufen Sie uns bitte an.','Schließen','Angebots- und Bestellplattform für autorisierte Händler','Händler werden'],
+  ru:['Вход для дилеров','Код дилера','Пароль','Войти','Присоединяйтесь к дилерской сети YKS.','Дилерский портал скоро будет доступен. Для получения учётной записи позвоните нам.','Закрыть','Платформа предложений и заказов для официальных дилеров','Стать дилером'],
+  es:['Acceso distribuidores','Código de distribuidor','Contraseña','Entrar','Únase a la red de distribuidores YKS.','El portal de distribuidores estará disponible muy pronto. Llámenos para solicitar una cuenta.','Cerrar','Plataforma de ofertas y pedidos para distribuidores autorizados','Hágase distribuidor'],
+  fr:['Espace revendeur','Code revendeur','Mot de passe','Se connecter','Rejoignez le réseau de revendeurs agréés YKS.','Le portail revendeurs sera bientôt disponible. Appelez-nous pour demander un compte.','Fermer','Plateforme de devis et de commandes pour revendeurs agréés','Devenez revendeur'],
+  ar:['دخول الوكلاء','رمز الوكيل','كلمة المرور','دخول','انضموا إلى شبكة وكلاء YKS المعتمدين.','ستكون بوابة الوكلاء متاحة قريباً جداً. يرجى الاتصال بنا لطلب حساب.','إغلاق','منصة عروض الأسعار والطلبات للوكلاء المعتمدين','كن وكيلنا'],
+  zh:['经销商登录','经销商代码','密码','登录','加入 YKS 授权经销商网络。','经销商门户即将开放。如需账户，请致电我们。','关闭','授权经销商专属报价与订购平台','成为经销商']};
 function bayiFoto(logo){return logo.replace(/logo\.png.*$/,'hakkimizda-uretim.webp')}
 function bayiOpen(){
   var T=BAYI[lang]||BAYI.en, d=mk('dialog','bayi-d'), k=mk('button','bayi-d-x','✕');
@@ -412,12 +412,14 @@ function bayiOpen(){
   var taban=$('.top .logo img').src;
   var sol=mk('section','bayi-d-sol'), foto=mk('img');
   foto.src=bayiFoto(taban); foto.alt=''; sol.appendChild(foto);
-  var f=mk('form'), logo=mk('img'); logo.src=taban; logo.alt='YKS'; f.appendChild(logo); f.appendChild(mk('h2','',T[0]));
+  var f=mk('form'), logo=mk('img'); logo.src=taban; logo.alt='YKS'; f.appendChild(logo); f.appendChild(mk('h2','',T[0])); f.appendChild(mk('p','bayi-d-alt',T[7]));
   [['kod','text',T[1],'username'],['sifre','password',T[2],'current-password']].forEach(function(a){
     var l=mk('label','',a[2]), i=mk('input'); i.name=a[0]; i.type=a[1]; i.autocomplete=a[3]; i.required=true; l.appendChild(i); f.appendChild(l)});
   var g=mk('button','btn brass',T[3]); g.type='submit'; f.appendChild(g);
   var u=mk('p','bayi-d-uyari',T[5]); u.setAttribute('role','alert'); u.hidden=true; f.appendChild(u);
-  var alt=mk('p','',T[4]+' '), tel=mk('a','','+90 212 438 48 56'); tel.href='tel:+902124384856'; tel.dir='ltr'; alt.appendChild(tel); f.appendChild(alt);
+  var davet=mk('div','bayi-d-davet'), git=mk('a','',T[8]); git.href='bayiler.html#bayilik';
+  git.addEventListener('click',function(){d.close()});
+  davet.appendChild(mk('p','',T[4])); davet.appendChild(git); f.appendChild(davet);
   // Sunucu kurulana kadar hiçbir bilgi gönderilmez ve saklanmaz
   f.addEventListener('submit',function(e){e.preventDefault(); f.elements.sifre.value=''; u.hidden=false});
   var sag=mk('section','bayi-d-sag'); sag.appendChild(f);
