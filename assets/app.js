@@ -397,28 +397,27 @@ function basaAl(el){
   function git(){if(el&&el.isConnected)el.scrollIntoView(); else{window.scrollTo(0,0); h.scrollTop=0; document.body.scrollTop=0}}
   git(); requestAnimationFrame(git); setTimeout(function(){git(); h.style.scrollBehavior=''},120);
 }
-var BAYI={tr:['Bayi Girişi','Bayi Portalı','Yetkili bayilerimize özel teklif ve sipariş platformu. Proforma tekliflerinizi oluşturun, siparişlerinizi tek noktadan yönetin.','Giriş yapın','Bayi kodu','Şifre','Giriş yap','Bayilik ve hesap talepleri için:','Bayi Portalı çok yakında hizmetinizde. Hesap talebiniz için bizi arayabilirsiniz.','Kapat'],
-  en:['Dealer Login','Dealer Portal','The quotation and ordering platform for our authorised dealers. Create pro forma quotes and manage your orders in one place.','Sign in','Dealer code','Password','Sign in','For dealership and account requests:','The Dealer Portal will be available very soon. Please call us to request an account.','Close'],
-  de:['Händler-Login','Händlerportal','Die Angebots- und Bestellplattform für unsere autorisierten Händler. Erstellen Sie Proforma-Angebote und verwalten Sie Ihre Bestellungen an einem Ort.','Anmelden','Händlercode','Passwort','Anmelden','Für Händler- und Kontoanfragen:','Das Händlerportal steht Ihnen in Kürze zur Verfügung. Für ein Konto rufen Sie uns bitte an.','Schließen'],
-  ru:['Вход для дилеров','Дилерский портал','Платформа коммерческих предложений и заказов для наших официальных дилеров. Создавайте проформы и управляйте заказами в одном месте.','Вход','Код дилера','Пароль','Войти','По вопросам дилерства и учётных записей:','Дилерский портал скоро будет доступен. Для получения учётной записи позвоните нам.','Закрыть'],
-  es:['Acceso distribuidores','Portal de distribuidores','La plataforma de ofertas y pedidos para nuestros distribuidores autorizados. Cree ofertas proforma y gestione sus pedidos en un solo lugar.','Iniciar sesión','Código de distribuidor','Contraseña','Entrar','Solicitudes de distribución y cuentas:','El portal de distribuidores estará disponible muy pronto. Llámenos para solicitar una cuenta.','Cerrar'],
-  fr:['Espace revendeur','Portail revendeurs','La plateforme de devis et de commandes réservée à nos revendeurs agréés. Créez vos devis pro forma et gérez vos commandes en un seul lieu.','Connexion','Code revendeur','Mot de passe','Se connecter','Demandes de partenariat et de compte :','Le portail revendeurs sera bientôt disponible. Appelez-nous pour demander un compte.','Fermer'],
-  ar:['دخول الوكلاء','بوابة الوكلاء','منصة عروض الأسعار والطلبات المخصصة لوكلائنا المعتمدين. أنشئوا عروض الأسعار الأولية وأديروا طلباتكم من مكان واحد.','تسجيل الدخول','رمز الوكيل','كلمة المرور','دخول','لطلبات الوكالة والحسابات:','ستكون بوابة الوكلاء متاحة قريباً جداً. يرجى الاتصال بنا لطلب حساب.','إغلاق'],
-  zh:['经销商登录','经销商门户','面向授权经销商的报价与订购平台。在此生成形式发票报价，并集中管理您的订单。','登录','经销商代码','密码','登录','经销合作与账户申请：','经销商门户即将开放。如需账户，请致电我们。','关闭']};
+var BAYI={tr:['Bayi Girişi','Bayi kodu','Şifre','Giriş yap','Bayilik ve hesap talepleri için:','Bayi Portalı çok yakında hizmetinizde. Hesap talebiniz için bizi arayabilirsiniz.','Kapat'],
+  en:['Dealer Login','Dealer code','Password','Sign in','For dealership and account requests:','The Dealer Portal will be available very soon. Please call us to request an account.','Close'],
+  de:['Händler-Login','Händlercode','Passwort','Anmelden','Für Händler- und Kontoanfragen:','Das Händlerportal steht Ihnen in Kürze zur Verfügung. Für ein Konto rufen Sie uns bitte an.','Schließen'],
+  ru:['Вход для дилеров','Код дилера','Пароль','Войти','По вопросам дилерства и учётных записей:','Дилерский портал скоро будет доступен. Для получения учётной записи позвоните нам.','Закрыть'],
+  es:['Acceso distribuidores','Código de distribuidor','Contraseña','Entrar','Solicitudes de distribución y cuentas:','El portal de distribuidores estará disponible muy pronto. Llámenos para solicitar una cuenta.','Cerrar'],
+  fr:['Espace revendeur','Code revendeur','Mot de passe','Se connecter','Demandes de partenariat et de compte :','Le portail revendeurs sera bientôt disponible. Appelez-nous pour demander un compte.','Fermer'],
+  ar:['دخول الوكلاء','رمز الوكيل','كلمة المرور','دخول','لطلبات الوكالة والحسابات:','ستكون بوابة الوكلاء متاحة قريباً جداً. يرجى الاتصال بنا لطلب حساب.','إغلاق'],
+  zh:['经销商登录','经销商代码','密码','登录','经销合作与账户申请：','经销商门户即将开放。如需账户，请致电我们。','关闭']};
 function bayiFoto(logo){return logo.replace(/logo\.png.*$/,'hakkimizda-uretim.webp')}
 function bayiOpen(){
   var T=BAYI[lang]||BAYI.en, d=mk('dialog','bayi-d'), k=mk('button','bayi-d-x','✕');
-  k.setAttribute('aria-label',T[9]); k.onclick=function(){d.close()};
+  k.setAttribute('aria-label',T[6]); k.onclick=function(){d.close()};
   var taban=$('.top .logo img').src;
-  var sol=mk('section','bayi-d-sol'), foto=mk('img'), yazi=mk('div');
-  foto.src=bayiFoto(taban); foto.alt='';
-  yazi.appendChild(mk('h2','',T[1])); yazi.appendChild(mk('p','',T[2])); sol.appendChild(foto); sol.appendChild(yazi);
-  var f=mk('form'), logo=mk('img'); logo.src=taban; logo.alt='YKS'; f.appendChild(logo); f.appendChild(mk('h3','',T[3]));
-  [['kod','text',T[4],'username'],['sifre','password',T[5],'current-password']].forEach(function(a){
+  var sol=mk('section','bayi-d-sol'), foto=mk('img');
+  foto.src=bayiFoto(taban); foto.alt=''; sol.appendChild(foto);
+  var f=mk('form'), logo=mk('img'); logo.src=taban; logo.alt='YKS'; f.appendChild(logo); f.appendChild(mk('h2','',T[0]));
+  [['kod','text',T[1],'username'],['sifre','password',T[2],'current-password']].forEach(function(a){
     var l=mk('label','',a[2]), i=mk('input'); i.name=a[0]; i.type=a[1]; i.autocomplete=a[3]; i.required=true; l.appendChild(i); f.appendChild(l)});
-  var g=mk('button','btn brass',T[6]); g.type='submit'; f.appendChild(g);
-  var u=mk('p','bayi-d-uyari',T[8]); u.setAttribute('role','alert'); u.hidden=true; f.appendChild(u);
-  var alt=mk('p','',T[7]+' '), tel=mk('a','','+90 212 438 48 56'); tel.href='tel:+902124384856'; tel.dir='ltr'; alt.appendChild(tel); f.appendChild(alt);
+  var g=mk('button','btn brass',T[3]); g.type='submit'; f.appendChild(g);
+  var u=mk('p','bayi-d-uyari',T[5]); u.setAttribute('role','alert'); u.hidden=true; f.appendChild(u);
+  var alt=mk('p','',T[4]+' '), tel=mk('a','','+90 212 438 48 56'); tel.href='tel:+902124384856'; tel.dir='ltr'; alt.appendChild(tel); f.appendChild(alt);
   // Sunucu kurulana kadar hiçbir bilgi gönderilmez ve saklanmaz
   f.addEventListener('submit',function(e){e.preventDefault(); f.elements.sifre.value=''; u.hidden=false});
   var sag=mk('section','bayi-d-sag'); sag.appendChild(f);
